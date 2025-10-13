@@ -1,46 +1,65 @@
-// Footer.jsx
 import React from 'react';
 import './Footer.css';
 
-const Footer = () => {
+export default function Footer() {
   return (
-    <div className="footer-wrapper">
-      <div className="footer-offset">
-        <div className="footer-sticky">
-          <div className="footer-content">
-            <div className="footer-section">
-              <Nav />
-            </div>
-            <div className="footer-bottom">
-              <h1 className="footer-title">Sticky Footer</h1>
-              <p className="footer-copyright">©copyright</p>
-            </div>
-          </div>
-        </div>
+    <div 
+      className="footer-container"
+      style={{clipPath: "polygon(0% 0, 100% 0%, 100% 100%, 0 100%)"}}
+    >
+      <div className="footer-content">
+        <Content />
       </div>
+    </div>
+  );
+}
+
+function Content() {
+  return (
+    <div className="content-wrapper">
+      <Section1 />
+      <Section2 />
+    </div>
+  );
+}
+
+const Section1 = () => {
+  return (
+    <div>
+      <Links />
     </div>
   );
 };
 
-const Nav = () => {
+const Section2 = () => {
   return (
-    <div className="footer-nav">
-      <div className="nav-column">
-        <h3 className="nav-heading">About</h3>
+    <div className="section2-container">
+      <h1 className="main-heading">My Sushi</h1>
+      <p>©copyright-2026</p>
+    </div>
+  );
+};
+
+const Links = () => {
+  return (
+    <div className="footer-nav-container">
+      <div className="footer-nav-column">
+        <h3 className="footer-nav-heading">quick-links</h3>
         <p>Home</p>
-        <p>Projects</p>
-        <p>Our Mission</p>
-        <p>Contact Us</p>
+        <p>Menu</p>
+        <p>About Us</p>
+        <p>Reviews</p>
+        <p>Contact</p>
       </div>
-      <div className="nav-column">
-        <h3 className="nav-heading">Education</h3>
-        <p>News</p>
-        <p>Learn</p>
-        <p>Certification</p>
-        <p>Publications</p>
+
+      <div className="footer-nav-column">
+        <h3 className="footer-nav-heading">Menu</h3>
+        <p>Sushi</p>
+        <p>Nigiri</p>
+        <p>Califronia Roll</p>
+        <p>Maki</p>
+        <p>Temaki</p>
       </div>
     </div>
   );
 };
-
-export default Footer;
