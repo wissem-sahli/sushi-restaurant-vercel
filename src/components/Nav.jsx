@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence, color } from 'framer-motion';
-import { title } from 'framer-motion/client';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Link, useLocation } from 'react-router-dom';
 
 // Animation variants
 const transition = { duration: 1, ease: [0.76, 0, 0.24, 1] };
@@ -45,11 +45,10 @@ const translate = {
 
 // Navigation links data
 const links = [
-  { title: "Home", href: "/home", src: "./src/assets/home.jpg" },
-  { title:"Menu", href:"/menu",src:"menu.png"},
-  { title: "About Us", href: "/about", src: "home.png" },
-  { title: "Reviews", href: "/Reviews", src: "Reviews.png" },
-  { title: "Contact", href: "/contact", src: "contact.png" },
+  { title: "Home", href: "/", src: "./src/assets/home.jpg" },
+  { title: "Menu", href: "/menu", src: "./src/assets/sushi2.jpg" },
+  { title: "About Us", href: "/about", src: "./src/assets/ingredients.jpg" },
+  { title: "Contact", href: "/contact", src: "./src/assets/sushi-hero.png" },
 ];
 
 // Body Component
@@ -78,7 +77,7 @@ function Body({ links, selectedLink, setSelectedLink }) {
       {links.map((link, index) => {
         const { title, href } = link;
         return (
-          <a key={`l_${index}`} href={href}>
+          <Link key={`l_${index}`} to={href}>
             <motion.p 
               onMouseOver={() => { setSelectedLink({ isActive: true, index }); }} 
               onMouseLeave={() => { setSelectedLink({ isActive: false, index }); }} 
@@ -87,7 +86,7 @@ function Body({ links, selectedLink, setSelectedLink }) {
             >
               {getChars(title)}
             </motion.p>
-          </a>
+          </Link>
         );
       })}
     </div>
@@ -158,7 +157,7 @@ function Navigation() {
   return (
     <div className="navigation-header">
       <div className="nav-bar">
-        <a href="/">My Sushi</a>
+        <Link to="/">My Sushi</Link>
         <div onClick={() => { setIsActive(!isActive); }} className="nav-toggle">
           <div className={`nav-burger ${isActive ? 'active' : ''}`}></div>
           <div className="nav-label">
