@@ -310,18 +310,12 @@ export function Reviews() {
         </ThreeDScrollTriggerRow>
 
         {/* Second row - left direction */}
-        <ThreeDScrollTriggerRow baseVelocity={5} direction={-1}>
-          {reviews.map((review) => (
-            <TestimonialCard key={review.id} review={review} />
-          ))}
-        </ThreeDScrollTriggerRow>
-
-        {/* Third row - right direction */}
         <ThreeDScrollTriggerRow baseVelocity={5} direction={1}>
           {reviews.map((review) => (
             <TestimonialCard key={review.id} review={review} />
           ))}
         </ThreeDScrollTriggerRow>
+
       </ThreeDScrollTriggerContainer>
     </>
   );

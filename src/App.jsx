@@ -1,18 +1,14 @@
-import { useState, useEffect, useRef } from 'react'
-import './App.css'
-import Hero from './components/Hero'
+import { useEffect } from 'react';
+import { Routes, Route } from 'react-router-dom';
+import Lenis from 'lenis';
+import './App.css';
+
 import Navigation from './components/Nav';
-import ThreeDTextPage from './components/downcompo/3Dtxt';
-import Lenis from 'lenis'
-import Cards from './components/downcompo/Cards';
-import Gallery from './components/downcompo/Gallery';
-import { ScrollVelocity } from './components/downcompo/Scrollfood';
-
-import { Reviews } from './components/Reviews';
-
+import Home from './pages/Home';
+import Menu from './pages/Menu';
+import About from './pages/About';
 import Contact from './components/Contact';
 import Footer from './Footer';
-import { color } from 'framer-motion';
 
 
 function App() {
@@ -34,22 +30,14 @@ function App() {
   return (
     <>
       <Navigation />
-      <Hero />
-      <ThreeDTextPage />
-      <Cards />
-      <Gallery />
-
-         
-      <ScrollVelocity
-      texts={['Sushi - Nigiri - Maki - Temaki - California Roll - Uramaki - Chiraishi -']} 
-      className="custom-scroll-text"
-      />
-
-
-      <Reviews/>
-      <Contact/>
-
-      
+      <main className="main-content">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/menu" element={<Menu />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
+      </main>
       <Footer />
     </>
   )
