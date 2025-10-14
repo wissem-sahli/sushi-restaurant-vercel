@@ -7,7 +7,9 @@ import Lenis from 'lenis'
 import Cards from './components/downcompo/Cards';
 import Gallery from './components/downcompo/Gallery';
 import { ScrollVelocity } from './components/downcompo/Scrollfood';
-import Review from './components/Reviews';
+
+import { Reviews } from './components/Reviews';
+
 import Contact from './components/Contact';
 import Footer from './Footer';
 import { color } from 'framer-motion';
@@ -39,13 +41,13 @@ function App() {
 
          
       <ScrollVelocity
-      texts={['Sushi - Nigiri - Maki - Temaki - California Roll - Uramaki - Chiraishi -','Sushi - Nigiri - Maki - Temaki - California Roll - Uramaki - Chiraishi -']} 
+      texts={['Sushi - Nigiri - Maki - Temaki - California Roll - Uramaki - Chiraishi -']} 
       className="custom-scroll-text"
       />
 
-      <Review />
 
-      <Contact />
+      <Reviews/>
+      <Contact/>
 
       
       <Footer />
