@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import './transition.css'
 
 const anim = {
     initial: {
@@ -7,17 +8,16 @@ const anim = {
     },
     open: (i) => ({
         opacity: 1,
-        transition: { duration: 0, delay: 0.03 * i }
+        transition: { duration: 0.3, delay: 0.03 * i }
     }),
     closed: (i) => ({
         opacity: 0,
-        transition: { duration: 0, delay: 0.03 * i }
+        transition: { duration: 0.3, delay: 0.03 * i }
     })
 }
 
 const PixelTransition = ({ isActive, onTransitionComplete, children }) => {
     const [blocks, setBlocks] = useState([])
-    const [showContent, setShowContent] = useState(false)
 
     const shuffle = (a) => {
         const array = [...a]
@@ -47,18 +47,9 @@ const PixelTransition = ({ isActive, onTransitionComplete, children }) => {
                 initial="initial"
                 animate={isActive ? "open" : "closed"}
                 custom={randomIndex}
-                onAnimationComplete={index === shuffledIndexes.length - 1 ? handleAnimationComplete : undefined}
+                onAnimationComplete={index === shuffledIndexes.length - 1 ? onTransitionComplete : undefined}
             />
         ))
-    }
-
-    const handleAnimationComplete = () => {
-        if (!isActive) {
-            setShowContent(false)
-        } else {
-            setShowContent(true)
-        }
-        onTransitionComplete?.()
     }
 
     useEffect(() => {
@@ -72,92 +63,27 @@ const PixelTransition = ({ isActive, onTransitionComplete, children }) => {
         return () => window.removeEventListener('resize', handleResize)
     }, [])
 
-    useEffect(() => {
-        if (isActive) {
-            setShowContent(false)
-        }
-    }, [isActive])
-
     return (
         <div className="pixel-transition-container">
             {/* Page Content */}
-            <AnimatePresence mode="wait">
-                {showContent && children && (
-                    <motion.div
-                        key="content"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.3 }}
-                        className="page-content"
-                    >
-                        {children}
-                    </motion.div>
-                )}
-            </AnimatePresence>
-
-            {/* Pixel Overlay */}
-            <div className={`pixel-overlay ${isActive ? 'active' : ''}`}>
-                <div className="pixel-background">
-                    {[...Array(20)].map((_, index) => (
-                        <div key={index} className="pixel-column">
-                            {blocks}
-                        </div>
-                    ))}
-                </div>
+            <div className="page-content">
+                {children}
             </div>
 
-            <style jsx>{`
-                .pixel-transition-container {
-                    position: relative;
-                    width: 100%;
-                    min-height: 100vh;
-                }
-                
-                .page-content {
-                    position: relative;
-                    z-index: 0;
-                }
-                
-                .pixel-overlay {
-                    position: fixed;
-                    top: 0;
-                    left: 0;
-                    width: 100%;
-                    height: 100vh;
-                    pointer-events: none;
-                    z-index: 1000;
-                    opacity: 0;
-                    visibility: hidden;
-                    transition: opacity 0.3s ease, visibility 0.3s ease;
-                }
-                
-                .pixel-overlay.active {
-                    opacity: 1;
-                    visibility: visible;
-                }
-                
-                .pixel-background {
-                    display: flex;
-                    height: 100vh;
-                    width: 100%;
-                    overflow: hidden;
-                    position: relative;
-                }
-                
-                .pixel-column {
-                    width: 5vw;
-                    height: 100%;
-                    display: flex;
-                    flex-direction: column;
-                }
-                
-                .pixel-block {
-                    width: 100%;
-                    height: 5vw;
-                    background-color: #ff6a00;
-                }
-            `}</style>
+            {/* Pixel Overlay */}
+            <AnimatePresence mode="wait">
+                {isActive && (
+                    <div className="pixel-overlay active">
+                        <div className="pixel-background">
+                            {[...Array(20)].map((_, index) => (
+                                <div key={index} className="pixel-column">
+                                    {blocks}
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                )}
+            </AnimatePresence>
         </div>
     )
 }

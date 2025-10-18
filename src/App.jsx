@@ -1,5 +1,6 @@
-import { useEffect } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
+import { AnimatePresence } from 'framer-motion';
 import Lenis from 'lenis';
 import './App.css';
 
@@ -9,9 +10,13 @@ import Menu from './pages/Menu';
 import About from './pages/About';
 import Contact from './components/Contact';
 import Footer from './Footer';
-
+import PixelTransition from './components/transition';
 
 function App() {
+  const location = useLocation();
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const [displayLocation, setDisplayLocation] = useState(location);
+
   useEffect(() => {
     const lenis = new Lenis()
     
@@ -27,16 +32,33 @@ function App() {
     }
   }, [])
 
+  useEffect(() => {
+    if (location !== displayLocation) {
+      setIsTransitioning(true);
+      // Start transition and update location immediately
+      setDisplayLocation(location);
+    }
+  }, [location, displayLocation]);
+
   return (
     <>
       <Navigation />
       <main className="main-content">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/menu" element={<Menu />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-        </Routes>
+        <PixelTransition 
+          isActive={isTransitioning}
+          onTransitionComplete={() => {
+            setIsTransitioning(false);
+          }}
+        >
+          <AnimatePresence mode="wait">
+            <Routes location={displayLocation} key={displayLocation.pathname}>
+              <Route path="/" element={<Home />} />
+              <Route path="/menu" element={<Menu />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/contact" element={<Contact />} />
+            </Routes>
+          </AnimatePresence>
+        </PixelTransition>
       </main>
       <Footer />
     </>
