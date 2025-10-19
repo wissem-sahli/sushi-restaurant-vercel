@@ -1,322 +1,300 @@
-"use client";
+import React from 'react';
+import { motion } from 'framer-motion';
+import './Review.css';
 
-import React, { useRef, useEffect, useState, useMemo, useContext } from "react";
-import { motion, useAnimationFrame, useMotionValue, useScroll, useSpring, useTransform, useVelocity } from "framer-motion";
-
-// Utility function
-const wrap = (min, max, v) => {
-  const rangeSize = max - min;
-  return ((((v - min) % rangeSize) + rangeSize) % rangeSize) + min;
-};
-
-// Context for shared velocity
-const ThreeDScrollTriggerContext = React.createContext(null);
-
-// Container component
-function ThreeDScrollTriggerContainer({ children, className = "", ...props }) {
-  const { scrollY } = useScroll();
-  const scrollVelocity = useVelocity(scrollY);
-  const smoothVelocity = useSpring(scrollVelocity, { damping: 50, stiffness: 400 });
-  
-  const velocityFactor = useTransform(smoothVelocity, (v) => {
-    const sign = v < 0 ? -1 : 1;
-    const magnitude = Math.min(5, (Math.abs(v) / 1000) * 5);
-    return sign * magnitude;
-  });
-
-  return (
-    <ThreeDScrollTriggerContext.Provider value={velocityFactor}>
-      <div className={`testimonial-container ${className}`} {...props}>
-        {children}
-      </div>
-    </ThreeDScrollTriggerContext.Provider>
-  );
-}
-
-// Row implementation
-function ThreeDScrollTriggerRowImpl({ 
-  children, 
-  baseVelocity = 5, 
-  direction = 1, 
-  className = "", 
-  velocityFactor,
-  ...props 
-}) {
-  const containerRef = useRef(null);
-  const [numCopies, setNumCopies] = useState(3);
-  const x = useMotionValue(0);
-
-  const prevTimeRef = useRef(null);
-  const unitWidthRef = useRef(0);
-  const baseXRef = useRef(0);
-
-  const childrenArray = useMemo(() => React.Children.toArray(children), [children]);
-
-  const BlockContent = useMemo(() => {
-    return <div className="testimonial-group">{childrenArray}</div>;
-  }, [childrenArray]);
-
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    const block = container.querySelector(".testimonial-scroll-block");
-    if (block) {
-      const measuredWidth = block.scrollWidth;
-      if (measuredWidth > 0) {
-        unitWidthRef.current = measuredWidth;
-        const containerWidth = container.offsetWidth;
-        const needed = Math.max(2, Math.ceil(containerWidth / measuredWidth) + 1);
-        if (needed > 0 && isFinite(needed)) {
-          setNumCopies(needed);
-        } else {
-          setNumCopies(3);
-        }
-      }
-    }
-  }, [childrenArray]);
-
-  useAnimationFrame((time) => {
-    if (prevTimeRef.current == null) prevTimeRef.current = time;
-    const dt = Math.max(0, Math.min(1, (time - prevTimeRef.current) / 1000));
-    prevTimeRef.current = time;
-
-    const unitWidth = unitWidthRef.current;
-    if (unitWidth <= 0 || !isFinite(unitWidth)) return;
-
-    try {
-      const velocity = velocityFactor.get();
-      const speedMultiplier = Math.min(5, Math.abs(velocity));
-      const scrollDirection = velocity >= 0 ? 1 : -1;
-      const currentDirection = direction * scrollDirection;
-
-      const pixelsPerSecond = (unitWidth * baseVelocity) / 100;
-      const moveBy = currentDirection * pixelsPerSecond * (1 + speedMultiplier) * dt;
-
-      let newX = baseXRef.current + moveBy;
-      
-      if (newX > unitWidth) {
-        newX = newX - unitWidth;
-      } else if (newX < -unitWidth) {
-        newX = newX + unitWidth;
-      }
-      
-      if (isFinite(newX)) {
-        baseXRef.current = newX;
-        x.set(newX);
-      }
-    } catch (error) {
-      console.warn('Animation frame error:', error);
-    }
-  });
-
-  const xTransform = useTransform(x, (v) => {
-    const safeValue = isFinite(v) ? v : 0;
-    return `translate3d(${-safeValue}px,0,0)`;
-  });
-
-  const safeNumCopies = Math.max(1, numCopies || 3);
-
-  return (
-    <div ref={containerRef} className={`testimonial-scroll ${className}`} {...props}>
-      <motion.div className="testimonial-track" style={{ transform: xTransform }}>
-        {Array.from({ length: safeNumCopies }).map((_, i) => (
-          <div key={i} className={i === 0 ? "testimonial-scroll-block" : "testimonial-block-copy"}>
-            {BlockContent}
-          </div>
-        ))}
-      </motion.div>
-    </div>
-  );
-}
-
-// Main Row component
-function ThreeDScrollTriggerRow(props) {
-  const sharedVelocityFactor = useContext(ThreeDScrollTriggerContext);
-  if (sharedVelocityFactor) {
-    return <ThreeDScrollTriggerRowImpl {...props} velocityFactor={sharedVelocityFactor} />;
-  }
-  
-  const { scrollY } = useScroll();
-  const localVelocity = useVelocity(scrollY);
-  const localSmoothVelocity = useSpring(localVelocity, { damping: 50, stiffness: 400 });
-  const localVelocityFactor = useTransform(localSmoothVelocity, (v) => {
-    const sign = v < 0 ? -1 : 1;
-    const magnitude = Math.min(5, (Math.abs(v) / 1000) * 5);
-    return sign * magnitude;
-  });
-
-  return <ThreeDScrollTriggerRowImpl {...props} velocityFactor={localVelocityFactor} />;
-}
-
-// Star rating component
-const StarRating = ({ rating }) => {
-  return (
-    <div className="star-rating">
-      {'★'.repeat(rating) + '☆'.repeat(5 - rating)}
-    </div>
-  );
-};
-
-// Testimonial card component
-const TestimonialCard = ({ review }) => {
-  return (
-    <div className="testimonial-card">
-      <div className="testimonial-header">
-        <img src={review.avatar} alt={review.name} className="testimonial-avatar" />
-        <div>
-          <h4 className="testimonial-name">{review.name}</h4>
-          <p className="testimonial-company">{review.company}</p>
-        </div>
-      </div>
-      <p className="testimonial-text">{review.text}</p>
-      <StarRating rating={review.rating} />
-    </div>
-  );
-};
-
-// Main Reviews component
-export function Reviews() {
-  const reviews = [
+const Reviews = () => {
+  // Testimonial data
+  const testimonialsRow1 = [
     {
-      id: 1,
-      name: "Aria Thompson",
-      company: "CreativePixel Studio",
-      text: "Lightswind UI has completely changed how we design modern interfaces. Every component feels elegant, responsive, and intuitive.",
-      avatar: "https://i.pravatar.cc/150?img=25",
-      rating: 5
+      id: 'maram',
+      name: 'Maram Dridi',
+      image: '/src/assets/wissem_prof.jpeg',
+      text: 'Merci barsha ❤️',
+      width: 300,
+      height: 200,
+      variant: 'mecfmf'
     },
     {
-      id: 2,
-      name: "Ethan Rivera",
-      company: "CodeLoom Technologies",
-      text: "The customization options in Lightswind UI are unmatched. We built an entire SaaS dashboard in days instead of weeks.",
-      avatar: "https://i.pravatar.cc/150?img=45",
-      rating: 5
+      id: 'rim',
+      name: 'Rim Zribi',
+      image: 'https://framerusercontent.com/images/fQcC7jD8yUQNS079oPk3Tg0tLJg.jpeg',
+      text: 'Merci barsha ❤️',
+      width: 300,
+      height: 200,
+      variant: '16k3d0z'
     },
     {
-      id: 3,
-      name: "Maya Chen",
-      company: "Visionary Labs",
-      text: "I've used many design systems, but Lightswind UI strikes the perfect balance between flexibility and aesthetics. It's a developer's dream!",
-      avatar: "https://i.pravatar.cc/150?img=36",
-      rating: 5
+      id: 'fatma',
+      name: 'Fatma Ruisi',
+      image: 'https://framerusercontent.com/images/UivpR8cAXEPuclVdQQyWaN7PFA.jpg?scale-down-to=512',
+      text: 'Merci barsha ❤️',
+      width: 300,
+      height: 200,
+      variant: 'alslyo'
     },
     {
-      id: 4,
-      name: "Liam Patel",
-      company: "NextGen Interfaces",
-      text: "From landing pages to complex dashboards, Lightswind UI makes building visually consistent UIs effortless and fun.",
-      avatar: "https://i.pravatar.cc/150?img=51",
-      rating: 4
+      id: 'karim',
+      name: 'Karim Lajili',
+      image: 'https://framerusercontent.com/images/hMH48cvQuk4lqZ2SeJy9NYUjc.jpg?scale-down-to=512',
+      text: 'Merci barsha ❤️',
+      width: 300,
+      height: 200,
+      variant: 'pi9i26'
     },
     {
-      id: 5,
-      name: "Zoe Williams",
-      company: "Studio Aurora",
-      text: "The attention to detail is phenomenal. The animations, spacing, and component harmony make every project feel premium.",
-      avatar: "https://i.pravatar.cc/150?img=11",
-      rating: 5
+      id: 'sarah',
+      name: 'Sarah Ben Jannat',
+      image: 'https://framerusercontent.com/images/peLAhsrHVtL7FshB8uf2LnxrYuk.jpg?scale-down-to=512',
+      text: 'Merci barsha ❤️',
+      width: 300,
+      height: 200,
+      variant: '16czjhr'
     }
   ];
 
-  return (
-    <>
-      <style jsx>{`
-        .testimonial-container {
-          position: relative;
-          width: 100%;
-        }
+  const testimonialsRow2 = [
+    {
+      id: 'nour',
+      name: 'Nour Suisi',
+      image: 'https://framerusercontent.com/images/zO8CXAbZbjred9oHxhnb96KUt4U.jpeg',
+      text: 'Merci barsha ❤️',
+      width: 300,
+      height: 200,
+      variant: 'xv81wk'
+    },
+    {
+      id: 'walid',
+      name: 'Walid Marweni',
+      image: 'https://framerusercontent.com/images/QnCdsLuIn7xDioEpcSWnAFazUYE.jpg?scale-down-to=512',
+      text: 'Merci barsha ❤️',
+      width: 300,
+      height: 200,
+      variant: '1nxw406'
+    },
+    {
+      id: 'ons',
+      name: 'Ons Bjaoui',
+      image: 'https://framerusercontent.com/images/wzJYnM5aPOvclapdsjCXpneQI.png',
+      text: 'Merci barsha ❤️',
+      width: 300,
+      height: 200,
+      variant: '1j590ty'
+    },
+    {
+      id: 'imen',
+      name: 'Imen Zarkaoui',
+      image: 'https://framerusercontent.com/images/uvssltm0tovIbGGgC213aEHbTA.jpg?scale-down-to=512',
+      text: 'Merci barsha ❤️',
+      width: 300,
+      height: 200,
+      variant: '1w5yjvu'
+    },
+    {
+      id: 'yassine',
+      name: 'Yassine Trabelsi',
+      image: 'https://framerusercontent.com/images/Umtyl95xdqVtLDdTJYBmdfdTck.jpg?scale-down-to=512',
+      text: ' Merci barsha ❤️',
+      width: 300,
+      height: 200,
+      variant: 'em3a7o'
+    }
+  ];
 
-        .testimonial-scroll {
-          width: 100%;
-          overflow: hidden;
-          white-space: nowrap;
-          padding: 8px 0;
-        }
+  // Animation variants
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1
+      }
+    }
+  };
 
-        .testimonial-track {
-          display: inline-flex;
-          will-change: transform;
-          transform: translateZ(0);
-        }
+  const itemVariants = {
+    hidden: { y: 20, opacity: 0 },
+    visible: {
+      y: 0,
+      opacity: 1,
+      transition: {
+        duration: 0.5
+      }
+    }
+  };
 
-        .testimonial-group {
-          display: inline-flex;
-          flex-shrink: 0;
-        }
+  const slideVariants = {
+    animate: {
+      x: [0, -1000],
+      transition: {
+        x: {
+          repeat: Infinity,
+          repeatType: "loop",
+          duration: 20,
+          ease: "linear",
+        },
+      },
+    },
+  };
 
-        .testimonial-scroll-block, .testimonial-block-copy {
-          display: inline-flex;
-        }
+  const slideVariants2 = {
+    animate: {
+      x: [-1000, 0],
+      transition: {
+        x: {
+          repeat: Infinity,
+          repeatType: "loop",
+          duration: 25,
+          ease: "linear",
+        },
+      },
+    },
+  };
 
-        .testimonial-card {
-          display: inline-flex;
-          flex-direction: column;
-          align-items: flex-start;
-          width: 288px;
-          background-color: #f3f4f6;
-          padding: 16px;
-          border: 1px solid #e5e7eb;
-          border-radius: 16px;
-          margin: 0 16px;
-        }
-
-        .testimonial-header {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-        }
-
-        .testimonial-avatar {
-          width: 48px;
-          height: 48px;
-          border-radius: 50%;
-          object-fit: cover;
-        }
-
-        .testimonial-name {
-          font-size: 14px;
-          font-weight: 600;
-          color: #111827;
-          margin: 0;
-        }
-
-        .testimonial-company {
-          font-size: 12px;
-          color: #6b7280;
-          margin: 0;
-        }
-
-        .testimonial-text {
-          font-size: 14px;
-          margin-top: 12px;
-          white-space: normal;
-        }
-
-        .star-rating {
-          margin-top: 8px;
-          font-size: 16px;
-          color: #000;
-        }
-      `}</style>
-
-      <ThreeDScrollTriggerContainer>
-        {/* First row - right direction */}
-        <ThreeDScrollTriggerRow baseVelocity={5} direction={1}>
-          {reviews.map((review) => (
-            <TestimonialCard key={review.id} review={review} />
-          ))}
-        </ThreeDScrollTriggerRow>
-
-        {/* Second row - left direction */}
-        <ThreeDScrollTriggerRow baseVelocity={5} direction={1}>
-          {reviews.map((review) => (
-            <TestimonialCard key={review.id} review={review} />
-          ))}
-        </ThreeDScrollTriggerRow>
-
-      </ThreeDScrollTriggerContainer>
-    </>
+  const TestimonialCard = ({ testimonial, index }) => (
+    <motion.div
+      className="testimonial-card"
+      variants={itemVariants}
+      transition={{ type: "spring", stiffness: 300 }}
+    >
+      <div className="testimonial-content">
+        <div className="testimonial-header">
+          <div className="testimonial-avatar">
+            <img 
+              src={testimonial.image} 
+              alt={testimonial.name}
+              className="testimonial-image"
+            />
+          </div>
+          <div className="testimonial-info">
+            <h3 className="testimonial-name">
+              {testimonial.name}
+            </h3>
+            <div className="testimonial-rating">
+              <img 
+                width="80" 
+                height="15" 
+                src="https://framerusercontent.com/images/InL2lTTFiMLfaRpROnHZUbLtMKE.svg" 
+                alt="5 stars rating" 
+                className="rating-stars"
+              />
+            </div>
+          </div>
+        </div>
+        <div className="testimonial-body">
+          <p className="testimonial-text">
+            {testimonial.text}
+          </p>
+        </div>
+      </div>
+    </motion.div>
   );
-}
+
+  return (
+    <motion.div 
+      className="reviews-section" 
+      id="testimonials"
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true }}
+      variants={containerVariants}
+    >
+      <div className="reviews-container">
+        <div className="reviews-header">
+          {/* Title */}
+          <motion.div 
+            className="section-title-wrapper" 
+            style={{ transform: 'none' }}
+            variants={itemVariants}
+          >
+            <h2 className="section-title" style={{ '--framer-font-family': '"Inter Display", "Inter Display Placeholder", sans-serif', '--framer-font-size': '55px', '--framer-font-weight': '500', '--framer-letter-spacing': '-0.04em', '--framer-line-height': '1.1em', '--framer-text-alignment': 'center', '--framer-text-color': 'rgb(255, 255, 255)' }}>
+              Bientôt ton avis <span className="section-title-accent" style={{ '--framer-font-family': '"Instrument Serif", "Instrument Serif Placeholder", serif', '--framer-font-style': 'italic', '--framer-font-weight': '400' }}>ici </span>?
+            </h2>
+          </motion.div>
+
+          {/* Subtitle */}
+          <motion.div 
+            className="section-subtitle-wrapper" 
+            style={{ transform: 'translateX(-50%)' }}
+            variants={itemVariants}
+          >
+            <p className="section-subtitle" style={{ '--framer-font-family': '"Satoshi", "Satoshi Placeholder", sans-serif', '--framer-font-size': '18px', '--framer-font-weight': '500', '--framer-letter-spacing': '-0.02em', '--framer-line-height': '1.5em', '--framer-text-alignment': 'center', '--framer-text-color': 'rgba(255, 255, 255, 0.7)' }}>
+              Découvrez les retours 100% authentiques de nos apprenants 
+            </p>
+          </motion.div>
+        </div>
+
+        {/* Background Grid */}
+        <div className="grid-background">
+          <div className="grid-container">
+            <div className="grid-background-image-wrapper" style={{ position: 'absolute', borderRadius: 'inherit', inset: '0px' }}>
+              <img 
+                decoding="auto" 
+                loading="lazy" 
+                width="3840" 
+                height="2160" 
+                sizes="1200px" 
+                srcSet="https://framerusercontent.com/images/wwbsS5B2jq7ReaUidHboPOGp8.jpg?scale-down-to=512&width=3840&height=2160 512w,https://framerusercontent.com/images/wwbsS5B2jq7ReaUidHboPOGp8.jpg?scale-down-to=1024&width=3840&height=2160 1024w,https://framerusercontent.com/images/wwbsS5B2jq7ReaUidHboPOGp8.jpg?scale-down-to=2048&width=3840&height=2160 2048w,https://framerusercontent.com/images/wwbsS5B2jq7ReaUidHboPOGp8.jpg?width=3840&height=2160 3840w" 
+                src="https://framerusercontent.com/images/wwbsS5B2jq7ReaUidHboPOGp8.jpg?scale-down-to=2048&width=3840&height=2160" 
+                alt="" 
+                className="grid-background-image"
+                style={{ display: 'block', width: '100%', height: '100%', borderRadius: 'inherit', objectPosition: 'center center', objectFit: 'cover' }} 
+              />              
+            </div>
+          </div>
+        </div>
+
+      <motion.div 
+        className="testimonials-wrapper"
+        id="testimonials-content" 
+        style={{ backgroundColor: 'rgb(12, 12, 12)'}}
+        variants={containerVariants}
+      >
+        <div className="testimonials-grid">
+          
+          {/* Row 1 - Horizontal Scroll */}
+          <div className="testimonial-row scroll-forward">
+            <section className="scroll-section">
+              <motion.ul 
+                className="testimonials-list"
+                style={{ display: 'flex', width: '100%', height: '100%', maxWidth: '100%', maxHeight: '100%', placeItems: 'center', margin: '0px', padding: '0px', listStyleType: 'none', gap: '16px', position: 'relative', flexDirection: 'row', willChange: 'transform' }}
+                variants={slideVariants}
+                animate="animate"
+              >
+                {[...testimonialsRow1, ...testimonialsRow1].map((testimonial, index) => (
+                  <li key={`row1-${index}`} className="testimonial-item" style={{ width: testimonial.width, height: testimonial.height }}>
+                    <div className="testimonial-wrapper" style={{ width: testimonial.width, height: testimonial.height, flexShrink: 0 }}>
+                      <TestimonialCard testimonial={testimonial} index={index} />
+                    </div>
+                  </li>
+                ))}
+              </motion.ul>
+            </section>
+          </div>
+
+          {/* Row 2 - Horizontal Scroll (reverse direction) */}
+          <div className="testimonial-row scroll-reverse">
+            <section className="scroll-section" style={{ display: 'flex', width: '100%', height: '100%', maxWidth: '100%', maxHeight: '100%', placeItems: 'center', margin: '0px', padding: '0px', listStyleType: 'none', opacity: 1, maskImage: 'linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgb(0, 0, 0) 12.5%, rgb(0, 0, 0) 87.5%, rgba(0, 0, 0, 0) 100%)', overflow: 'hidden' }}>
+              <motion.ul 
+                className="testimonials-list"
+                style={{ display: 'flex', width: '100%', height: '100%', maxWidth: '100%', maxHeight: '100%', placeItems: 'center', margin: '0px', padding: '0px', listStyleType: 'none', gap: '16px', position: 'relative', flexDirection: 'row', willChange: 'transform' }}
+                variants={slideVariants2}
+                animate="animate"
+              >
+                {[...testimonialsRow2, ...testimonialsRow2].map((testimonial, index) => (
+                  <li key={`row2-${index}`} className="testimonial-item" style={{ height: 202 }}>
+                    <div className="testimonial-wrapper" style={{ height: 202, flexShrink: 0 }}>
+                      <TestimonialCard testimonial={testimonial} index={index} />
+                    </div>
+                  </li>
+                ))}
+              </motion.ul>
+            </section>
+          </div>
+        </div>
+      </motion.div>
+      </div>
+    </motion.div>
+  );
+};
+
+export default Reviews;
