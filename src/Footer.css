@@ -51,6 +51,9 @@
   flex-shrink: 0;
   gap: 80px;
   color: #fff; /* ensure nav text is white on dark background */
+  position: relative;
+  top: 60px;
+
 }
 .footer-nav-column {
   display: flex;

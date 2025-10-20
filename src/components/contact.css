@@ -1,7 +1,5 @@
 .lotus-contact {
-  background: linear-gradient(135deg, #f5f5dc 0%, #e8e4d0 100%);
   min-height: 100vh;
-  padding-top: 80px;
 }
 
 .contact-hero {
@@ -12,7 +10,7 @@
 .contact-subtitle {
   font-family: "Cormorant Garamond", serif;
   font-size: 2rem;
-  color: #7a9b76;
+  color: rgb(32, 18, 7);
   margin-bottom: 20px;
   opacity: 0;
   animation: fadeInUp 1s ease forwards;
@@ -31,7 +29,7 @@
 .decoration-line {
   width: 80px;
   height: 1px;
-  background: #7a9b76;
+  background: rgb(32, 18, 7);
 }
 
 .contact-title {
@@ -39,7 +37,7 @@
   font-size: 3rem;
   font-weight: 300;
   letter-spacing: 4px;
-  color: #7a9b76;
+  color: rgb(32, 18, 7);
   margin: 0;
 }
 
@@ -75,7 +73,7 @@
 .contact-form textarea {
   background: transparent;
   border: none;
-  border-bottom: 1px solid #7a9b76;
+  border-bottom: 1px solid rgb(32, 18, 7);
   padding: 15px 0;
   font-family: "Montserrat", sans-serif;
   font-size: 1rem;
@@ -137,8 +135,8 @@
 .whatsapp-btn,
 .email-btn {
   background: transparent;
-  border: 1px solid #7a9b76;
-  color: #7a9b76;
+  border: 1px solid rgb(32, 18, 7);
+  color: rgb(32, 18, 7);
   padding: 15px 40px;
   font-family: "Montserrat", sans-serif;
   font-size: 0.9rem;
@@ -154,7 +152,7 @@
 
 /* WhatsApp hover effect — slightly deeper green tone */
 .whatsapp-btn:hover:not(:disabled) {
-  background: #6b8f67; /* darker variation of #7a9b76 */
+  background: #6b8f67; /* darker variation of rgb(32, 18, 7) */
   color: #f5f5dc;
   transform: translateY(-2px);
   box-shadow: 0 4px 15px rgba(107, 143, 103, 0.3);
@@ -162,7 +160,7 @@
 
 /* Email hover effect — same idea, slightly different tone */
 .email-btn:hover:not(:disabled) {
-  background: #7a9b76;
+  background: rgb(32, 18, 7);
   color: #f5f5dc;
   transform: translateY(-2px);
   box-shadow: 0 4px 15px rgba(122, 155, 118, 0.3);
@@ -179,7 +177,7 @@
 .whatsapp-btn:disabled:hover,
 .email-btn:disabled:hover {
   background: transparent;
-  color: #7a9b76;
+  color: rgb(32, 18, 7);
   box-shadow: none;
   transform: none !important;
 }
@@ -201,7 +199,7 @@
   font-size: 1.8rem;
   font-weight: 400;
   letter-spacing: 3px;
-  color: #7a9b76;
+  color: rgb(32, 18, 7);
   margin-bottom: 30px;
 }
 
@@ -220,7 +218,7 @@
 
 .info-phone,
 .info-email {
-  color: #7a9b76;
+  color: rgb(32, 18, 7);
   font-weight: 500;
 }
 

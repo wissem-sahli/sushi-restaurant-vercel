@@ -117,7 +117,7 @@ export default function Contact() {
         <p className="contact-subtitle">Restons en contact</p>
         <div className="title-decoration">
           <span className="decoration-line"></span>
-          <h1 className="contact-title">CONTACTEZ LE LOTUS CAFÉ</h1>
+          <h1 className="contact-title">CONTACTEZ MySushi</h1>
           <span className="decoration-line"></span>
         </div>
       </div>
@@ -176,20 +176,20 @@ export default function Contact() {
         </div>
 
         <div className="contact-info-section">
-          <h3 className="info-title">CAFÉ LOTUS Soukra</h3>
+          <h3 className="info-title">MySushi</h3>
           <div className="info-details">
-            <p className="info-address">Résidence Soukra City</p>
-            <p className="info-address">Avenue de l'U.M.A</p>
-            <p className="info-address">Tunis, Ariana</p>
-            <p className="info-phone">+216 26 069 268</p>
-            <p className="info-email">hello@lotuscoffee.com</p>
+            <p className="info-address">Lac 1 </p>
+            <p className="info-address">22, Cite de l'air</p>
+            <p className="info-address">Lac 1, Tunis</p>
+            <p className="info-phone">+216 52515313</p>
+            <p className="info-email">wissa2003@gmail.com</p>
           </div>
         </div>
       </div>
 
       <div className="contact-map">
         <iframe
-          src="https://www.googlea.com/maps/embed?pb=!1m18!1m12!1m3!1d3193.50123456789!2d10.1815!3d36.8065!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12fd331d84c6d3c3%3A0x247e789637a290d3!2sLotus%20Caf%C3%A9!5e0!3m2!1sen!2stn!4v1234567890"
+          src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d1279.241999366963!2d10.237083!3d36.838972!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMzbCsDUwJzIwLjMiTiAxMMKwMTQnMTMuNSJF!5e0!3m2!1sen!2sus!4v1690000000000!5m2!1sen!2sus"
           width="100%"
           height="400"
           style={{ border: 0 }}
