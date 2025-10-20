@@ -65,7 +65,7 @@ export default function Gallery() {
         .gallery-container {
           height: 300vh;
           position: relative;
-          background-color: rgb(24, 24, 24);
+          background-color: rgb(32, 18, 7);
           margin-top: 200px;
         }
 

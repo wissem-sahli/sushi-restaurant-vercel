@@ -226,19 +226,12 @@ const Reviews = () => {
         {/* Background Grid */}
         <div className="grid-background">
           <div className="grid-container">
-            <div className="grid-background-image-wrapper" style={{ position: 'absolute', borderRadius: 'inherit', inset: '0px' }}>
-              <img 
-                decoding="auto" 
-                loading="lazy" 
-                width="3840" 
-                height="2160" 
-                sizes="1200px" 
-                srcSet="https://framerusercontent.com/images/wwbsS5B2jq7ReaUidHboPOGp8.jpg?scale-down-to=512&width=3840&height=2160 512w,https://framerusercontent.com/images/wwbsS5B2jq7ReaUidHboPOGp8.jpg?scale-down-to=1024&width=3840&height=2160 1024w,https://framerusercontent.com/images/wwbsS5B2jq7ReaUidHboPOGp8.jpg?scale-down-to=2048&width=3840&height=2160 2048w,https://framerusercontent.com/images/wwbsS5B2jq7ReaUidHboPOGp8.jpg?width=3840&height=2160 3840w" 
-                src="https://framerusercontent.com/images/wwbsS5B2jq7ReaUidHboPOGp8.jpg?scale-down-to=2048&width=3840&height=2160" 
-                alt="" 
-                className="grid-background-image"
-                style={{ display: 'block', width: '100%', height: '100%', borderRadius: 'inherit', objectPosition: 'center center', objectFit: 'cover' }} 
-              />              
+            <div className="grid-background-image-wrapper" style={{ 
+              background: 'linear-gradient(to bottom, #EAD8A4, #F2E5BE)',
+              position: 'absolute', 
+              borderRadius: 'inherit', 
+              inset: '0px' 
+            }}>
             </div>
           </div>
         </div>
@@ -246,7 +239,6 @@ const Reviews = () => {
       <motion.div 
         className="testimonials-wrapper"
         id="testimonials-content" 
-        style={{ backgroundColor: 'rgb(12, 12, 12)'}}
         variants={containerVariants}
       >
         <div className="testimonials-grid">

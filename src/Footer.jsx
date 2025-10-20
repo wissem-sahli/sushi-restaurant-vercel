@@ -33,7 +33,7 @@ const Section1 = () => {
 
 const Section2 = () => {
   return (
-    <div className="section2-container">
+    <div className="section2-container" style={{color:'rgb(32, 18, 7)'}}>
       <h1 className="main-heading">My Sushi</h1>
       <p>©copyright-2026</p>
     </div>
