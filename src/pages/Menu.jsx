@@ -203,8 +203,9 @@ export const Menu = () => {
           box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
           overflow-y: auto;
           position: sticky;
-          top: 0;
+          top: 70px;
           height: 100vh;
+          margin-bottom: 20px;
         }
 
         .sidebar-header {
@@ -334,6 +335,7 @@ export const Menu = () => {
         .search-input {
           width: 100%;
           padding: 12px 16px 12px 44px;
+          padding-right: 40px;
           border: 2px solid #ddd;
           border-radius: 8px;
           font-size: 15px;
@@ -355,6 +357,29 @@ export const Menu = () => {
           color: #999;
         }
 
+        .search-clear-btn {
+          position: absolute;
+          right: 12px;
+          top: 50%;
+          transform: translateY(-50%);
+          background: none;
+          border: none;
+          padding: 0;
+          width: 30px;
+          height: 30px;
+          cursor: pointer;
+          color: #999;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 25px;
+          transition: color 0.2s;
+        }
+
+        .search-clear-btn:hover {
+          color: #e74c3c;
+        }
+
         .sort-select {
           padding: 12px 16px;
           border: 2px solid #ddd;
@@ -366,10 +391,32 @@ export const Menu = () => {
           min-width: 160px;
         }
 
+        .sort-select:hover {
+          border-color: #e74c3c;
+        }
+
         .sort-select:focus {
           outline: none;
           border-color: #e74c3c;
+          box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
         }
+
+        .sort-select option {
+          padding: 12px;
+          font-size: 14px;
+          background: white;
+          color: #e74c3c;
+        }
+
+        .sort-select option:hover {
+          background: #e74c3c;
+          color: white;
+        }
+        
+        
+
+        
+
 
         .menu-grid {
           display: grid;
@@ -482,8 +529,8 @@ export const Menu = () => {
           box-shadow: -2px 0 10px rgba(0, 0, 0, 0.05);
           position: fixed;
           right: 0;
-          top: 0;
-          height: 100vh;
+          top: 70px;
+          height: 90vh;
           overflow-y: auto;
           padding: 24px;
           transform: ${selectedItem ? 'translateX(0)' : 'translateX(100%)'};
@@ -662,6 +709,14 @@ export const Menu = () => {
             grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
           }
         }
+        
+        @media (max-width: 1000px) {
+          .main-content-menu {
+              max-width: calc(100% - 600px);
+          }
+        }
+
+
       `}</style>
 
       <div className="menu-container">
@@ -765,6 +820,15 @@ export const Menu = () => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
+              {searchQuery && (
+                <button 
+                  className="search-clear-btn"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Clear search"
+                >
+                  ×
+                </button>
+              )}
             </div>
             <select className="sort-select" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
               <option value="popularity">Sort by Popularity</option>
