@@ -360,6 +360,10 @@ function Navigation() {
           color: #9f9689;
         }
         
+        .nav-footer li {
+          color: black;
+        }
+        
         /* Image Styles */
         .nav-image {
           opacity: 0;
