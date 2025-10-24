@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 
@@ -135,6 +135,25 @@ export const Menu = () => {
   const location = useLocation();
   const { addItem } = useCart();
 
+  // Keep track of previous body overflow and lock body scroll when right-panel is open
+  const prevBodyOverflow = useRef('');
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    if (selectedItem) {
+      prevBodyOverflow.current = document.body.style.overflow || '';
+      document.body.style.overflow = 'hidden';
+      try { if (window.lenis) window.lenisPaused = true; } catch (e) {}
+    } else {
+      document.body.style.overflow = prevBodyOverflow.current || '';
+      try { if (window.lenis) window.lenisPaused = false; } catch (e) {}
+    }
+
+    return () => {
+      document.body.style.overflow = prevBodyOverflow.current || '';
+      try { if (window.lenis) window.lenisPaused = false; } catch (e) {}
+    };
+  }, [selectedItem]);
+
   const categories = ['Nigiri', 'Sashimi', 'Rolls', 'Desserts'];
 
   const handlePriceChange = (e, index) => {
@@ -168,6 +187,27 @@ export const Menu = () => {
       ...prev,
       [ingredient]: !prev[ingredient]
     }));
+  };
+
+  // Smooth-scrolling helper for inner panels (provides a smooth animated scroll independent of Lenis)
+  const scrollAnimRef = React.useRef(null);
+  const smoothScrollBy = (el, deltaY) => {
+    if (!el) return;
+    cancelAnimationFrame(scrollAnimRef.current);
+    const start = el.scrollTop;
+    const duration = 300; // ms
+    const target = start + deltaY;
+    const startTime = performance.now();
+
+    const step = (time) => {
+      const t = Math.min(1, (time - startTime) / duration);
+      // easeOutQuad
+      const eased = t * (2 - t);
+      el.scrollTop = start + (target - start) * eased;
+      if (t < 1) scrollAnimRef.current = requestAnimationFrame(step);
+    };
+
+    scrollAnimRef.current = requestAnimationFrame(step);
   };
 
   let filteredItems = MENU_DATA.items.filter(item => {
@@ -550,6 +590,27 @@ export const Menu = () => {
           z-index: 100;
         }
 
+        .panel-overlay {
+          position: fixed;
+          inset: 0;
+          background: rgba(0,0,0,0.28);
+          z-index: 99;
+        }
+
+        .special-section {
+          margin: 20px 0 12px 0;
+        }
+
+        .special-note {
+          width: 100%;
+          min-height: 80px;
+          padding: 12px;
+          border-radius: 8px;
+          border: 1px solid #ddd;
+          resize: vertical;
+          font-size: 14px;
+        }
+
         .panel-header {
           display: flex;
           justify-content: space-between;
@@ -893,10 +954,27 @@ export const Menu = () => {
 
         {/* RIGHT PANEL */}
         {selectedItem && (
-          <div className="right-panel">
+          <>
+            {/* overlay behind the panel; clicking it closes the panel */}
+            <div
+              className="panel-overlay"
+              onMouseDown={(e) => {
+                if (e.target === e.currentTarget) setSelectedItem(null);
+              }}
+            />
+
+            <div
+              className="right-panel"
+              onWheel={(e) => {
+                // Prevent Lenis from stealing the wheel; animate the panel scroll smoothly
+                e.stopPropagation();
+                e.preventDefault();
+                smoothScrollBy(e.currentTarget, e.deltaY);
+              }}
+            >
             <div className="panel-header">
               <h3>Details</h3>
-              <button className="close-btn" onClick={() => setSelectedItem(null)}>×</button>
+              <button className="close-btn" onClick={() => setSelectedItem(null)}>x</button>
             </div>
 
             <img src={selectedItem.image} alt={selectedItem.name} className="panel-image" />
@@ -938,6 +1016,17 @@ export const Menu = () => {
               </div>
             </div>
 
+            <div className="special-section">
+              <h4>Special instructions</h4>
+              <textarea
+                className="special-note"
+                placeholder="Any allergies or requests for the chef..."
+                value={specialNote}
+                onChange={(e) => setSpecialNote(e.target.value)}
+                rows={4}
+              />
+            </div>
+
             <div className="panel-price">${selectedItem.price.toFixed(2)}</div>
             <button
               className="cart-btn"
@@ -950,6 +1039,7 @@ export const Menu = () => {
               }}
             >Add to Cart</button>
           </div>
+          </>
         )}
       </div>
     </>

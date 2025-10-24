@@ -21,15 +21,23 @@ function App() {
 
   useEffect(() => {
     const lenis = new Lenis()
-    
+    // expose instance so pages/components can pause/resume the global smooth scroller
+    try { window.lenis = lenis; window.lenisPaused = false; } catch (e) {}
+
     function raf(time) {
-      lenis.raf(time)
+      // allow components to temporarily pause Lenis by setting window.lenisPaused = true
+      try {
+        if (!window.lenisPaused) lenis.raf(time)
+      } catch (e) {
+        lenis.raf(time)
+      }
       requestAnimationFrame(raf)
     }
-    
+
     requestAnimationFrame(raf)
-    
+
     return () => {
+      try { window.lenisPaused = false; delete window.lenis } catch (e) {}
       lenis.destroy()
     }
   }, [])

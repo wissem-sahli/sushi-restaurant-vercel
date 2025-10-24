@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import './Cart.css';
 import { useCart } from '../context/CartContext';
 import { useNavigate } from 'react-router-dom';
@@ -34,6 +34,25 @@ export const Cart = () => {
   const navigate = useNavigate();
   const [showCheckout, setShowCheckout] = useState(false);
 
+  // Lock body scroll while checkout modal is open
+  const prevBodyOverflowRef = useRef('');
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    if (showCheckout) {
+      prevBodyOverflowRef.current = document.body.style.overflow || '';
+      document.body.style.overflow = 'hidden';
+      try { if (window.lenis) window.lenisPaused = true; } catch (e) {}
+    } else {
+      document.body.style.overflow = prevBodyOverflowRef.current || '';
+      try { if (window.lenis) window.lenisPaused = false; } catch (e) {}
+    }
+
+    return () => {
+      document.body.style.overflow = prevBodyOverflowRef.current || '';
+      try { if (window.lenis) window.lenisPaused = false; } catch (e) {}
+    };
+  }, [showCheckout]);
+
   const handleContinue = () => {
     navigate('/menu');
   };
@@ -41,12 +60,44 @@ export const Cart = () => {
   const openCheckout = () => setShowCheckout(true);
   const closeCheckout = () => setShowCheckout(false);
 
+  // Smooth scrolling helper for the modal and its inner list
+  const scrollAnimRef = React.useRef(null);
+  const smoothScrollBy = (el, deltaY) => {
+    if (!el) return;
+    cancelAnimationFrame(scrollAnimRef.current);
+    const start = el.scrollTop;
+    const duration = 300;
+    const target = start + deltaY;
+    const startTime = performance.now();
+
+    const step = (time) => {
+      const t = Math.min(1, (time - startTime) / duration);
+      const eased = t * (2 - t);
+      el.scrollTop = start + (target - start) * eased;
+      if (t < 1) scrollAnimRef.current = requestAnimationFrame(step);
+    };
+
+    scrollAnimRef.current = requestAnimationFrame(step);
+  };
+
   return (
     <>
       <div className={`cart-container ${showCheckout ? 'blurred' : ''}`}>
         <div className="cart-header">
           <h1>Shopping Cart</h1>
-          <p>{(cartItems || []).length} {(cartItems || []).length === 1 ? 'item' : 'items'} in your cart</p>
+          <div style={{display: 'flex', alignItems: 'center', gap: 12}}>
+            <p style={{margin: 0}}>{(cartItems || []).length} {(cartItems || []).length === 1 ? 'item' : 'items'} in your cart</p>
+            <button
+              className="clear-all-btn"
+              onClick={() => {
+                if ((cartItems || []).length === 0) return;
+                const ok = window.confirm('Clear the cart? This will remove all items.');
+                if (ok) clearCart();
+              }}
+            >
+              Clear cart
+            </button>
+          </div>
         </div>
 
         <div className="cart-wrapper">
@@ -204,11 +255,32 @@ export const Cart = () => {
       </div>
       {/* Checkout Modal */}
       {showCheckout && (
-          <div className="checkout-modal-overlay">
-            <div className="checkout-modal">
+          <div
+            className="checkout-modal-overlay"
+            onMouseDown={(e) => {
+              // click outside modal to close
+              if (e.target === e.currentTarget) closeCheckout();
+            }}
+          >
+            <div
+                className="checkout-modal"
+                onWheel={(e) => {
+                  e.stopPropagation();
+                  e.preventDefault();
+                  smoothScrollBy(e.currentTarget, e.deltaY);
+                }}
+            >
+              <button className="checkout-close-btn" onClick={closeCheckout} aria-label="Close">×</button>
               <h3>Confirm your order</h3>
               
-              <div className="checkout-items-list">
+              <div
+                className="checkout-items-list"
+                onWheel={(e) => {
+                  e.stopPropagation();
+                  e.preventDefault();
+                  smoothScrollBy(e.currentTarget, e.deltaY);
+                }}
+              >
                 {cartItems.map(item => (
                   <div key={item.id} className="checkout-item">
                     <img src={item.image} alt={item.name} className="checkout-item-image" />
@@ -251,7 +323,7 @@ export const Cart = () => {
 
               <div className="checkout-actions">
                 <button 
-                  className="checkout-whatsapp-btn"
+                  className="whatsapp-btn"
                   onClick={() => {
                     const lines = [];
                     lines.push('🍱 New Sushi Order:');
@@ -268,7 +340,7 @@ export const Cart = () => {
                     lines.push('');
                     lines.push(`💰 Total: ${total.toFixed(2)}`);
                     const msg = encodeURIComponent(lines.join('\n'));
-                    const url = `https://wa.me/?text=${msg}`;
+                    const url = `https://wa.me/+21652515313?text=${msg}`;
                     window.open(url, '_blank');
                   }}
                 >
@@ -276,7 +348,7 @@ export const Cart = () => {
                 </button>
 
                 <button 
-                  className="checkout-instagram-btn"
+                  className="email-btn"
                   onClick={() => {
                     const lines = [];
                     lines.push('🍱 New Order:');

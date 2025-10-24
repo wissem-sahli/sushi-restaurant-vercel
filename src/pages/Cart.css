@@ -21,6 +21,12 @@
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
 .cart-header h1 {
     font-size: 32px;
     font-weight: 700;
@@ -229,6 +235,7 @@
           z-index: 1000;
           padding: 20px;
           backdrop-filter: blur(4px);
+          margin-top: 55px;
         }
 
         .checkout-modal {
@@ -239,8 +246,32 @@
           width: 100%;
           max-height: 90vh;
           overflow-y: auto;
+          position: relative; /* ensure absolute children (close button) are positioned relative to modal */
           box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
           animation: modalSlideIn 0.3s ease-out;
+        }
+
+        .checkout-close-btn {
+          position: absolute;
+          top: 12px;
+          right: 12px;
+          background: none;
+          border: none;
+          font-size: 28px;
+          cursor: pointer;
+          color: #666;
+          width: 40px;
+          height: 40px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 8px;
+          z-index: 1100; /* keep above modal content */
+        }
+
+        .checkout-close-btn:hover {
+          background: #f2f2f2;
+          color: #333;
         }
 
         @keyframes modalSlideIn {
@@ -379,50 +410,7 @@
           margin-bottom: 16px;
         }
 
-        .checkout-whatsapp-btn {
-          flex: 1;
-          padding: 16px 24px;
-          background: black;
-          color: white;
-          border: none;
-          border-radius: 10px;
-          font-size: 15px;
-          font-weight: 600;
-          cursor: pointer;
-          transition: all 0.2s;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 8px;
-        }
 
-        .checkout-whatsapp-btn:hover {
-          background: #09421f;
-          transform: translateY(-2px);
-          box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
-        }
-
-        .checkout-instagram-btn {
-          flex: 1;
-          padding: 16px 24px;
-          background: black;
-          color: white;
-          border: none;
-          border-radius: 10px;
-          font-size: 15px;
-          font-weight: 600;
-          cursor: pointer;
-          transition: all 0.2s;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 8px;
-        }
-
-        .checkout-instagram-btn:hover {
-          transform: translateY(-2px);
-          box-shadow: 0 4px 12px rgba(220, 39, 67, 0.3);
-        }
 
         .checkout-footer {
           display: flex;
@@ -430,21 +418,27 @@
         }
 
         .checkout-cancel-btn {
-          padding: 14px 32px;
-          background: #f8f8f8;
-          color: #333;
-          border: 2px solid #ddd;
-          border-radius: 10px;
-          font-size: 15px;
-          font-weight: 600;
+          background: transparent;
+          border: 1px solid rgb(32, 18, 7);
+          color: rgb(32, 18, 7);
+          padding: 15px 40px;
+          font-family: "Montserrat", sans-serif;
+          font-size: 0.9rem;
+          letter-spacing: 2px;
           cursor: pointer;
-          transition: all 0.2s;
+          transition: all 0.4s ease;
+          align-self: flex-start;
+          display: flex;
+          align-items: center;
+          justify-content: center;
         }
 
         .checkout-cancel-btn:hover {
-          background: #eee;
-          border-color: #ccc;
-        }
+          background: black;
+          color: white;
+          box-shadow: none;
+          transform: none !important;
+}
 
         @media (max-width: 768px) {
           .cart-container {
@@ -531,6 +525,22 @@
 
 .shop-btn:hover {
     background: #c0392b;
+}
+
+.clear-all-btn {
+  padding: 8px 12px;
+  background: transparent;
+  border: 1px solid #e74c3c;
+  color: #e74c3c;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.clear-all-btn:hover {
+  background: #e74c3c;
+  color: white;
 }
 
 /* RIGHT SIDEBAR - ORDER SUMMARY */

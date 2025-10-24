@@ -432,6 +432,11 @@ function Navigation() {
         .nav-image {
           opacity: 0;
           transition: opacity 0.3s ease;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          display: flex;
+          margin-right: 5%;
         }
         
         .nav-image.active {
