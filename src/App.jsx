@@ -9,8 +9,10 @@ import Home from './pages/Home';
 import Menu from './pages/Menu';
 import About from './pages/About';
 import Contact from './components/Contact';
+import Cart from './pages/Cart';
 import Footer from './Footer';
 import PixelTransition from './components/transition';
+import { CartProvider } from './context/CartContext';
 
 function App() {
   const location = useLocation();
@@ -41,7 +43,7 @@ function App() {
   }, [location, displayLocation]);
 
   return (
-    <>
+    <CartProvider>
       <Navigation />
       <main className="main-content">
         <PixelTransition 
@@ -56,12 +58,13 @@ function App() {
               <Route path="/menu" element={<Menu />} />
               <Route path="/about" element={<About />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/cart" element={<Cart />} />
             </Routes>
           </AnimatePresence>
         </PixelTransition>
       </main>
       <Footer />
-    </>
+    </CartProvider>
   )
 }
 

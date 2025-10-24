@@ -66,7 +66,16 @@
   color: rgba(255, 255, 255, 0.9);
 }
 
-.footer-nav-column p {
+.footer-nav-column p,
+.footer-nav-column a {
   color: rgba(255,255,255,0.95);
   font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.footer-nav-column p:hover,
+.footer-nav-column a:hover {
+  cursor: pointer;
+  text-decoration: underline;
+  color: black;
 }

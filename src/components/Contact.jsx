@@ -52,7 +52,7 @@ export default function Contact() {
       ? phoneElement.textContent.replace(/[^0-9]/g, "")
       : "21652515313"
 
-    const email = emailElement ? emailElement.textContent.trim() : "chihebayari520@gmail.com"
+    const email = emailElement ? emailElement.textContent.trim() : "w.g.s.o.m.2003@gmail.com"
 
     return { phoneNumber, email }
   }

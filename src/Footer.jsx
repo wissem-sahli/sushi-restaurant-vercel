@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import './Footer.css';
 
 export default function Footer() {
@@ -41,24 +42,51 @@ const Section2 = () => {
 };
 
 const Links = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const handleNav = (href) => {
+    try {
+      const url = new URL(href, window.location.origin);
+      const targetPath = url.pathname;
+      if (targetPath === location.pathname) {
+        navigate(href);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        navigate(href);
+        setTimeout(() => window.scrollTo({ top: 0, behavior: 'auto' }), 0);
+      }
+    } catch (err) {
+      navigate(href);
+      setTimeout(() => window.scrollTo({ top: 0, behavior: 'auto' }), 0);
+    }
+  };
+
   return (
     <div className="footer-nav-container">
       <div className="footer-nav-column">
-        <h3 className="footer-nav-heading">quick-links</h3>
-        <p>Home</p>
-        <p>Menu</p>
-        <p>About Us</p>
-        <p>Reviews</p>
-        <p>Contact</p>
+        <h3 className="footer-nav-heading">Quick Links</h3>
+        <p onClick={() => handleNav('/')}>Home</p>
+        <p onClick={() => handleNav('/menu')}>Menu</p>
+        <p onClick={() => handleNav('/about')}>About Us</p>
+        <p onClick={() => handleNav('/#reviews')}>Reviews</p>
+        <p onClick={() => handleNav('/contact')}>Contact</p>
       </div>
 
       <div className="footer-nav-column">
         <h3 className="footer-nav-heading">Menu</h3>
-        <p>Sushi</p>
-        <p>Nigiri</p>
-        <p>Califronia Roll</p>
-        <p>Maki</p>
-        <p>Temaki</p>
+        <p onClick={() => handleNav('/menu?search=sushi')}>Sushi</p>
+        <p onClick={() => handleNav('/menu?search=Nigiri')}>Nigiri</p>
+        <p onClick={() => handleNav('/menu?search=California')}>Califronia Roll</p>
+        <p onClick={() => handleNav('/menu?search=Maki')}>Maki</p>
+        <p onClick={() => handleNav('/menu?search=Temaki')}>Temaki</p>
+      </div>
+
+      <div className='footer-nav-column'>
+        <h3 className="footer-nav-heading">Follow Us</h3>
+        <a href='https://www.instagram.com' target='_blank'><ion-icon name="logo-instagram"></ion-icon>   Instagram</a>
+        <a href='https://www.facebook.com' target='_blank'><ion-icon name="logo-facebook"></ion-icon>    Facebook</a>
+        <a href='https://www.twitter.com' target='_blank'><ion-icon name="logo-tiktok"></ion-icon>    TikTok</a>
       </div>
     </div>
   );

@@ -1,0 +1,318 @@
+import React, { useState } from 'react';
+import './Cart.css';
+import { useCart } from '../context/CartContext';
+import { useNavigate } from 'react-router-dom';
+
+export const Cart = () => {
+  const { items: cartItems = [], updateQuantity, removeItem, subtotal = 0, clearCart } = useCart() || {};
+  const [promoCode, setPromoCode] = useState('');
+  const [appliedPromo, setAppliedPromo] = useState(null);
+
+  const handleUpdateQuantity = (id, change) => {
+    const current = cartItems.find(i => i.id === id);
+    if (!current) return;
+    const newQ = Math.max(0, current.quantity + change);
+    if (newQ === 0) removeItem(id);
+    else updateQuantity(id, newQ);
+  };
+
+  const applyPromo = () => {
+    if (promoCode === 'SUSHI10') {
+      setAppliedPromo({ code: 'SUSHI10', discount: 0.10 });
+    } else if (promoCode === 'WELCOME20') {
+      setAppliedPromo({ code: 'WELCOME20', discount: 0.20 });
+    } else {
+      alert('Invalid promo code');
+    }
+  };
+
+  // subtotal comes from context
+  const discount = appliedPromo ? subtotal * appliedPromo.discount : 0;
+  const tax = (subtotal - discount) * 0.08; // 8% tax
+  const total = subtotal - discount + tax;
+
+  const navigate = useNavigate();
+  const [showCheckout, setShowCheckout] = useState(false);
+
+  const handleContinue = () => {
+    navigate('/menu');
+  };
+
+  const openCheckout = () => setShowCheckout(true);
+  const closeCheckout = () => setShowCheckout(false);
+
+  return (
+    <>
+      <div className={`cart-container ${showCheckout ? 'blurred' : ''}`}>
+        <div className="cart-header">
+          <h1>Shopping Cart</h1>
+          <p>{(cartItems || []).length} {(cartItems || []).length === 1 ? 'item' : 'items'} in your cart</p>
+        </div>
+
+        <div className="cart-wrapper">
+          {/* MAIN CART ITEMS */}
+          <div className="cart-main">
+            {cartItems.length === 0 ? (
+              <div className="empty-cart empty-centered">
+                <div className="empty-cart-icon">🍱</div>
+                <h2>Your cart is empty</h2>
+                <p>Add some delicious sushi to get started!</p>
+                <button className="shop-btn" onClick={handleContinue}>Continue Shopping</button>
+              </div>
+            ) : (
+              cartItems.map(item => (
+                <div key={item.id} className="cart-item">
+                  <button className="remove-btn" onClick={() => removeItem(item.id)}>×</button>
+                  
+                  <img src={item.image} alt={item.name} className="item-image" />
+                  
+                  <div className="item-details">
+                    <div>
+                      <div className="item-header">
+                        <div className="item-info">
+                          <h3>{item.name}</h3>
+                          <p>{item.description}</p>
+                        </div>
+                      </div>
+
+                      {item.customizations && item.customizations.length > 0 && (
+                        <div className="item-customizations">
+                          {item.customizations.map((custom, idx) => (
+                            <span key={idx} className="customization-tag">{custom}</span>
+                          ))}
+                        </div>
+                      )}
+
+                      {item.note && (
+                        <div style={{ marginTop: 8 }}>
+                          <strong>Note:</strong>
+                          <div style={{ fontSize: 13, color: '#555' }}>{item.note}</div>
+                        </div>
+                      )}
+
+                      <div className="item-calories">
+                        🔥 {item.calories} kcal per serving
+                      </div>
+                    </div>
+
+                      <div className="item-footer">
+                        <div className="quantity-controls">
+                          <button 
+                            className="qty-btn" 
+                            onClick={() => handleUpdateQuantity(item.id, -1)}
+                            disabled={item.quantity <= 1}
+                          >
+                            −
+                          </button>
+                          <span className="qty-display">{item.quantity}</span>
+                          <button 
+                            className="qty-btn" 
+                            onClick={() => handleUpdateQuantity(item.id, 1)}
+                          >
+                            +
+                          </button>
+                        </div>
+
+                        <div className="item-price">
+                          ${(item.price * item.quantity).toFixed(2)}
+                          <span className="item-unit-price">${item.price.toFixed(2)} each</span>
+                        </div>
+                      </div>
+                  </div>
+                </div>
+                ))
+            )}
+          </div>
+
+          {/* RIGHT SIDEBAR - ORDER SUMMARY */}
+          {cartItems.length > 0 && (
+            <div className="order-summary">
+              <div className="summary-card">
+                <h2>Order Summary</h2>
+
+                <div className="promo-section">
+                  {appliedPromo ? (
+                    <div className="promo-success">
+                      <span>✓ Promo "{appliedPromo.code}" applied!</span>
+                      <button 
+                        className="remove-promo"
+                        onClick={() => setAppliedPromo(null)}
+                      >
+                        x
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="promo-input-group">
+                      <input 
+                        type="text" 
+                        className="promo-input" 
+                        placeholder="Promo code"
+                        value={promoCode}
+                        onChange={(e) => setPromoCode(e.target.value.toUpperCase())}
+                      />
+                      <button className="apply-btn" onClick={applyPromo}>Apply</button>
+                    </div>
+                  )}
+                  <p style={{fontSize: '12px', color: '#999', margin: '8px 0 0 0'}}>
+                    Try: SUSHI10 or WELCOME20
+                  </p>
+                </div>
+
+                <div className="summary-row">
+                  <span>Subtotal</span>
+                  <span className="summary-value">${subtotal.toFixed(2)}</span>
+                </div>
+
+                {appliedPromo && (
+                  <div className="summary-row discount">
+                    <span>Discount ({(appliedPromo.discount * 100).toFixed(0)}%)</span>
+                    <span className="summary-value">-${discount.toFixed(2)}</span>
+                  </div>
+                )}
+
+                <div className="summary-row">
+                  <span>Tax (8%)</span>
+                  <span className="summary-value">${tax.toFixed(2)}</span>
+                </div>
+
+                <div className="summary-row total">
+                  <span>Total</span>
+                  <span>${total.toFixed(2)}</span>
+                </div>
+
+                <button className="checkout-btn" onClick={openCheckout}>
+                  Proceed to Checkout
+                </button>
+
+                <div className="payment-icons">
+                  <div className="payment-icon">💳</div>
+                  <div className="payment-icon">🅿️</div>
+                  <div className="payment-icon">🍎</div>
+                  <div className="payment-icon">📱</div>
+                </div>
+              </div>
+
+              <div className="summary-card" style={{background: '#f8f8f8', padding: '16px'}}>
+                <p style={{margin: 0, fontSize: '13px', color: '#666', textAlign: 'center'}}>
+                  🚚 Free delivery on orders over $50<br/>
+                  📦 Usually delivered in 30-45 minutes
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+      {/* Checkout Modal */}
+      {showCheckout && (
+          <div className="checkout-modal-overlay">
+            <div className="checkout-modal">
+              <h3>Confirm your order</h3>
+              
+              <div className="checkout-items-list">
+                {cartItems.map(item => (
+                  <div key={item.id} className="checkout-item">
+                    <img src={item.image} alt={item.name} className="checkout-item-image" />
+                    <div className="checkout-item-details">
+                      <div className="checkout-item-name">{item.name} x{item.quantity}</div>
+                      {item.customizations && item.customizations.length > 0 && (
+                        <div className="checkout-item-custom">{item.customizations.join(', ')}</div>
+                      )}
+                      {item.note && (
+                        <div className="checkout-item-note">Note: {item.note}</div>
+                      )}
+                    </div>
+                    <div className="checkout-item-price">
+                      ${(item.price * item.quantity).toFixed(2)}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="checkout-summary">
+                <div className="checkout-summary-row">
+                  <span className="checkout-summary-label">Subtotal</span>
+                  <span className="checkout-summary-value">${subtotal.toFixed(2)}</span>
+                </div>
+                {appliedPromo && (
+                  <div className="checkout-summary-row">
+                    <span className="checkout-summary-label">Discount ({(appliedPromo.discount * 100).toFixed(0)}%)</span>
+                    <span className="checkout-summary-value" style={{color: '#27ae60'}}>-${discount.toFixed(2)}</span>
+                  </div>
+                )}
+                <div className="checkout-summary-row">
+                  <span className="checkout-summary-label">Tax (8%)</span>
+                  <span className="checkout-summary-value">${tax.toFixed(2)}</span>
+                </div>
+                <div className="checkout-summary-row">
+                  <span>Total</span>
+                  <span>${total.toFixed(2)}</span>
+                </div>
+              </div>
+
+              <div className="checkout-actions">
+                <button 
+                  className="checkout-whatsapp-btn"
+                  onClick={() => {
+                    const lines = [];
+                    lines.push('🍱 New Sushi Order:');
+                    lines.push('');
+                    cartItems.forEach(item => {
+                      lines.push(`${item.name} x${item.quantity} - ${(item.price * item.quantity).toFixed(2)}`);
+                      if (item.customizations && item.customizations.length) {
+                        lines.push(`  ↳ ${item.customizations.join(', ')}`);
+                      }
+                      if (item.note) {
+                        lines.push(`  ↳ Note: ${item.note}`);
+                      }
+                    });
+                    lines.push('');
+                    lines.push(`💰 Total: ${total.toFixed(2)}`);
+                    const msg = encodeURIComponent(lines.join('\n'));
+                    const url = `https://wa.me/?text=${msg}`;
+                    window.open(url, '_blank');
+                  }}
+                >
+                  📱 Send via WhatsApp
+                </button>
+
+                <button 
+                  className="checkout-instagram-btn"
+                  onClick={() => {
+                    const lines = [];
+                    lines.push('🍱 New Order:');
+                    cartItems.forEach(item => {
+                      lines.push(`${item.name} x${item.quantity}`);
+                      if (item.customizations && item.customizations.length) {
+                        lines.push(`  ↳ ${item.customizations.join(', ')}`);
+                      }
+                      if (item.note) {
+                        lines.push(`  ↳ Note: ${item.note}`);
+                      }
+                    });
+                    lines.push(`Total: ${total.toFixed(2)}`);
+                    const text = lines.join('\n');
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                      navigator.clipboard.writeText(text);
+                      alert('✓ Order copied! Paste it in Instagram DM');
+                    } else {
+                      alert('Copy not supported on this device');
+                    }
+                  }}
+                >
+                  📸 Copy for Instagram
+                </button>
+              </div>
+
+              <div className="checkout-footer">
+                <button className="checkout-cancel-btn" onClick={closeCheckout}>
+                  Cancel
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+    </>
+  );
+};
+
+export default Cart;

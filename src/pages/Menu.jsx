@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+import { useCart } from '../context/CartContext';
 
 // ============================================
 // EASY CONFIGURATION - EDIT YOUR MENU HERE
@@ -126,9 +128,12 @@ export const Menu = () => {
   const [typeFilter, setTypeFilter] = useState([]); // ['box', 'roll']
   const [categoryFilter, setCategoryFilter] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
-  const [sortBy, setSortBy] = useState('popularity');
+  const [sortBy, setSortBy] = useState('price-low');
   const [selectedItem, setSelectedItem] = useState(null);
   const [customIngredients, setCustomIngredients] = useState({});
+  const [specialNote, setSpecialNote] = useState('');
+  const location = useLocation();
+  const { addItem } = useCart();
 
   const categories = ['Nigiri', 'Sashimi', 'Rolls', 'Desserts'];
 
@@ -165,7 +170,7 @@ export const Menu = () => {
     }));
   };
 
-  const filteredItems = MENU_DATA.items.filter(item => {
+  let filteredItems = MENU_DATA.items.filter(item => {
     // Price filter
     if (item.price < priceRange[0] || item.price > priceRange[1]) return false;
     
@@ -184,6 +189,13 @@ export const Menu = () => {
     
     return true;
   });
+
+  // Apply price-only sorting
+  if (sortBy === 'price-low') {
+    filteredItems = filteredItems.slice().sort((a, b) => a.price - b.price);
+  } else if (sortBy === 'price-high') {
+    filteredItems = filteredItems.slice().sort((a, b) => b.price - a.price);
+  }
 
   return (
     <>
@@ -831,10 +843,8 @@ export const Menu = () => {
               )}
             </div>
             <select className="sort-select" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
-              <option value="popularity">Sort by Popularity</option>
               <option value="price-low">Price: Low to High</option>
               <option value="price-high">Price: High to Low</option>
-              <option value="calories">Calories</option>
             </select>
           </div>
 
@@ -865,7 +875,15 @@ export const Menu = () => {
 
                   <div className="card-footer">
                     <div className="card-price">${item.price.toFixed(2)}</div>
-                    <button className="add-btn">+</button>
+                    <button
+                      className="add-btn"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        const added = addItem({ id: item.id, name: item.name, price: item.price, image: item.image, calories: item.calories, customizations: [], note: '' });
+                        // addItem shows toast; no further action needed here
+                      }}
+                    >+
+                    </button>
                   </div>
                 </div>
               </div>
@@ -921,7 +939,16 @@ export const Menu = () => {
             </div>
 
             <div className="panel-price">${selectedItem.price.toFixed(2)}</div>
-            <button className="cart-btn">Add to Cart</button>
+            <button
+              className="cart-btn"
+              onClick={() => {
+                const removed = Object.keys(customIngredients).filter(k => customIngredients[k]);
+                addItem({ id: selectedItem.id, name: selectedItem.name, price: selectedItem.price, image: selectedItem.image, calories: selectedItem.calories, customizations: removed, note: specialNote || '' });
+                setSelectedItem(null);
+                setCustomIngredients({});
+                setSpecialNote('');
+              }}
+            >Add to Cart</button>
           </div>
         )}
       </div>
