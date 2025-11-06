@@ -1,4 +1,3 @@
-import sushiHero from "https://res.cloudinary.com/duupou64h/image/upload/v1762446142/sushi-hero_t7o7oh.webp";
 import { motion } from 'framer-motion';
 import { useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
@@ -18,7 +17,7 @@ export default function Hero() {
         className="hero"
         style={{ y }}
       >
-        <img src={sushiHero} alt="Sushi" loading="lazy"/>
+        <img src="https://res.cloudinary.com/duupou64h/image/upload/v1762446142/sushi-hero_t7o7oh.webp" alt="Sushi" loading="lazy"/>
         <div className="hero-text">
           <h1 style={{ color: "beige" }}>Welcome MySushi</h1>
           <h3>Here we sell the best sushi</h3>
