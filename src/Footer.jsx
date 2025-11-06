@@ -84,8 +84,8 @@ const Links = () => {
 
       <div className='footer-nav-column'>
         <h3 className="footer-nav-heading">Follow Us</h3>
-        <a href='https://www.instagram.com' target='_blank'><ion-icon name="logo-instagram"></ion-icon>   Instagram</a>
-        <a href='https://www.facebook.com' target='_blank'><ion-icon name="logo-facebook"></ion-icon>    Facebook</a>
+        <a href='https://www.instagram.com/_wissem_sahli_/' target='_blank'><ion-icon name="logo-instagram"></ion-icon>   Instagram</a>
+        <a href='https://www.facebook.com/wiss.sahli' target='_blank'><ion-icon name="logo-facebook"></ion-icon>    Facebook</a>
         <a href='https://www.twitter.com' target='_blank'><ion-icon name="logo-tiktok"></ion-icon>    TikTok</a>
       </div>
     </div>

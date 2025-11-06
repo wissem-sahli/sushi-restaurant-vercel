@@ -8,7 +8,7 @@ const Reviews = () => {
     {
       id: 'maram',
       name: 'Maram Dridi',
-      image: '/src/assets/wissem_prof.jpeg',
+      image: 'https://framerusercontent.com/images/fQcC7jD8yUQNS079oPk3Tg0tLJg.jpeg',
       text: 'Merci barsha ❤️',
       width: 300,
       height: 200,
@@ -100,27 +100,7 @@ const Reviews = () => {
     }
   ];
 
-  // Animation variants
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: 0.5
-      }
-    }
-  };
+  // Note: Removed section-level fade-in variants to disable the scroll-triggered fade-in.
 
   const slideVariants = {
     animate: {
@@ -151,11 +131,7 @@ const Reviews = () => {
   };
 
   const TestimonialCard = ({ testimonial, index }) => (
-    <motion.div
-      className="testimonial-card"
-      variants={itemVariants}
-      transition={{ type: "spring", stiffness: 300 }}
-    >
+    <div className="testimonial-card">
       <div className="testimonial-content">
         <div className="testimonial-header">
           <div className="testimonial-avatar">
@@ -188,48 +164,42 @@ const Reviews = () => {
           </p>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 
   return (
-    <motion.div 
+    <div 
       className="reviews-section" 
       id="testimonials"
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}
-      variants={containerVariants}
     >
       <div className="reviews-container">
         <div className="reviews-header">
           {/* Title */}
-          <motion.div 
+          <div 
             className="section-title-wrapper" 
             style={{ transform: 'none' }}
-            variants={itemVariants}
           >
             <h2 className="section-title" style={{ '--framer-font-family': '"Inter Display", "Inter Display Placeholder", sans-serif', '--framer-font-size': '55px', '--framer-font-weight': '500', '--framer-letter-spacing': '-0.04em', '--framer-line-height': '1.1em', '--framer-text-alignment': 'center', '--framer-text-color': 'rgb(255, 255, 255)' }}>
               Bientôt ton avis <span className="section-title-accent" style={{ '--framer-font-family': '"Instrument Serif", "Instrument Serif Placeholder", serif', '--framer-font-style': 'italic', '--framer-font-weight': '400' }}>ici </span>?
             </h2>
-          </motion.div>
+          </div>
 
           {/* Subtitle */}
-          <motion.div 
+          <div 
             className="section-subtitle-wrapper" 
             style={{ transform: 'translateX(-50%)' }}
-            variants={itemVariants}
           >
             <p className="section-subtitle" style={{ '--framer-font-family': '"Satoshi", "Satoshi Placeholder", sans-serif', '--framer-font-size': '18px', '--framer-font-weight': '500', '--framer-letter-spacing': '-0.02em', '--framer-line-height': '1.5em', '--framer-text-alignment': 'center', '--framer-text-color': 'rgba(255, 255, 255, 0.7)' }}>
               Découvrez les retours 100% authentiques de nos apprenants 
             </p>
-          </motion.div>
+          </div>
         </div>
 
         {/* Background Grid */}
         <div className="grid-background">
           <div className="grid-container">
             <div className="grid-background-image-wrapper" style={{ 
-              background: 'linear-gradient(to bottom, #EAD8A4, #F2E5BE)',
+              background:"#b55757",
               position: 'absolute', 
               borderRadius: 'inherit', 
               inset: '0px' 
@@ -238,10 +208,9 @@ const Reviews = () => {
           </div>
         </div>
 
-      <motion.div 
+      <div 
         className="testimonials-wrapper"
         id="testimonials-content" 
-        variants={containerVariants}
       >
         <div className="testimonials-grid">
           
@@ -285,9 +254,9 @@ const Reviews = () => {
             </section>
           </div>
         </div>
-      </motion.div>
+  </div>
       </div>
-    </motion.div>
+  </div>
   );
 };
 

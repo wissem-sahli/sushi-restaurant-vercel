@@ -46,10 +46,10 @@ const translate = {
 
 // Navigation links data
 const links = [
-  { title: "Home", href: "/", src: "./src/assets/home.jpg" },
-  { title: "Menu", href: "/menu", src: "./src/assets/sushi2.jpg" },
-  { title: "About Us", href: "/about", src: "./src/assets/ingredients.jpg" },
-  { title: "Contact", href: "/contact", src: "./src/assets/sushi-hero.png" },
+  { title: "Home", href: "/", src: "https://res.cloudinary.com/duupou64h/image/upload/v1762452744/Gemini_home_ufyi5y.webp" },
+  { title: "Menu", href: "/menu", src: "https://res.cloudinary.com/duupou64h/image/upload/v1762452745/Gemini_menu_vzgbgw.webp" },
+  { title: "About Us", href: "/about", src: "https://res.cloudinary.com/duupou64h/image/upload/v1762452741/Gemini_about_svdfng.webp" },
+  { title: "Contact", href: "/contact", src: "https://res.cloudinary.com/duupou64h/image/upload/v1762452742/Gemini_contact_bmnuhs.webp" },
 ];
 
 // Body Component

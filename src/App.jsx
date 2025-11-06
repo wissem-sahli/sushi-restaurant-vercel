@@ -14,10 +14,13 @@ import Footer from './Footer';
 import PixelTransition from './components/transition';
 import { CartProvider } from './context/CartContext';
 
+import SushiLoader from './Loading';
+
 function App() {
   const location = useLocation();
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [displayLocation, setDisplayLocation] = useState(location);
+  const [pendingLocation, setPendingLocation] = useState(null);
 
   useEffect(() => {
     const lenis = new Lenis()
@@ -43,19 +46,34 @@ function App() {
   }, [])
 
   useEffect(() => {
+    // When user navigates, start the transition overlay and store the target location
     if (location !== displayLocation) {
+      setPendingLocation(location);
       setIsTransitioning(true);
-      // Start transition and update location immediately
-      setDisplayLocation(location);
     }
   }, [location, displayLocation]);
 
+  // Pause global Lenis scroller while transition is active to avoid scroll glitches
+  useEffect(() => {
+    try { if (window && typeof window.lenisPaused !== 'undefined') window.lenisPaused = isTransitioning } catch (e) {}
+  }, [isTransitioning]);
+
   return (
+    <>
+    <SushiLoader /> 
     <CartProvider>
       <Navigation />
       <main className="main-content">
         <PixelTransition 
           isActive={isTransitioning}
+          // Called when overlay fully covers the page (we now swap the route here)
+          onCovered={() => {
+            if (pendingLocation) {
+              setDisplayLocation(pendingLocation);
+              setPendingLocation(null);
+            }
+          }}
+          // Called when the whole transition (enter+hold+exit) completes
           onTransitionComplete={() => {
             setIsTransitioning(false);
           }}
@@ -73,6 +91,7 @@ function App() {
       </main>
       <Footer />
     </CartProvider>
+    </>
   )
 }
 

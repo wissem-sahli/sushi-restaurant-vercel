@@ -1,4 +1,4 @@
-.pixel-transition-container {
+.window-transition-container {
     position: relative;
     width: 100%;
     min-height: 100vh;
@@ -9,41 +9,15 @@
     z-index: 1;
 }
 
-.pixel-overlay {
+/* Full-screen overlay used during route transitions */
+.window-overlay {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100vh;
-    pointer-events: none;
-    z-index: 1000;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
-}
-
-.pixel-overlay.active {
-    opacity: 1;
-    visibility: visible;
-}
-
-.pixel-background {
-    display: flex;
-    height: 100vh;
-    width: 100%;
-    overflow: hidden;
-    position: relative;
-}
-
-.pixel-column {
-    width: 5vw;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-}
-
-.pixel-block {
-    width: 100%;
-    height: 5vw;
-    background-color: #ff6a00;
+    z-index: 2000;
+    pointer-events: all; /* block interactions while transitioning */
+    background: linear-gradient(135deg, #1a0000 0%, #2d1b1b 100%);
+    will-change: transform;
 }

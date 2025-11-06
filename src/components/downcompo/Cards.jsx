@@ -2,6 +2,7 @@
 import { useRef, useEffect } from 'react';
 import { useScroll, useTransform, motion } from 'framer-motion';
 import Lenis from 'lenis';
+import './cards.css';
 
 // Sample data - you can replace this with your own data
 const projects = [

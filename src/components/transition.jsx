@@ -1,87 +1,52 @@
-import React, { useState, useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import './transition.css'
 
-const anim = {
-    initial: {
-        opacity: 0
-    },
-    open: (i) => ({
-        opacity: 1,
-        transition: { duration: 0.3, delay: 0.03 * i }
-    }),
-    closed: (i) => ({
-        opacity: 0,
-        transition: { duration: 0.3, delay: 0.03 * i }
-    })
-}
-
-const PixelTransition = ({ isActive, onTransitionComplete, children }) => {
-    const [blocks, setBlocks] = useState([])
-
-    const shuffle = (a) => {
-        const array = [...a]
-        let j, x, i
-        for (i = array.length - 1; i > 0; i--) {
-            j = Math.floor(Math.random() * (i + 1))
-            x = array[i]
-            array[i] = array[j]
-            array[j] = x
-        }
-        return array
-    }
-
-    const generateBlocks = () => {
-        if (typeof window === 'undefined') return []
-
-        const { innerWidth, innerHeight } = window
-        const blockSize = innerWidth * 0.05
-        const nbOfBlocks = Math.ceil(innerHeight / blockSize)
-        const shuffledIndexes = shuffle([...Array(nbOfBlocks)].map((_, i) => i))
-
-        return shuffledIndexes.map((randomIndex, index) => (
-            <motion.div
-                key={index}
-                className="pixel-block"
-                variants={anim}
-                initial="initial"
-                animate={isActive ? "open" : "closed"}
-                custom={randomIndex}
-                onAnimationComplete={index === shuffledIndexes.length - 1 ? onTransitionComplete : undefined}
-            />
-        ))
-    }
+const PixelTransition = ({ isActive, onCovered, onTransitionComplete, children }) => {
+    const [phase, setPhase] = useState('idle') // 'idle' | 'entering' | 'exiting'
 
     useEffect(() => {
-        setBlocks(generateBlocks())
-        
-        const handleResize = () => {
-            setBlocks(generateBlocks())
-        }
+        if (isActive) setPhase('entering')
+        else setPhase('idle')
+    }, [isActive])
 
-        window.addEventListener('resize', handleResize)
-        return () => window.removeEventListener('resize', handleResize)
+    useEffect(() => {
+        return () => setPhase('idle')
     }, [])
 
-    return (
-        <div className="pixel-transition-container">
-            {/* Page Content */}
-            <div className="page-content">
-                {children}
-            </div>
+    const handleEnterComplete = () => {
+        try {
+            if (typeof onCovered === 'function') onCovered()
+        } catch (e) {}
 
-            {/* Pixel Overlay */}
+        setTimeout(() => setPhase('exiting'), 400)
+    }
+
+    const handleExitComplete = () => {
+        try {
+            if (typeof onTransitionComplete === 'function') onTransitionComplete()
+        } catch (e) {}
+        setPhase('idle')
+    }
+
+    return (
+        <div className="window-transition-container">
+            <div className="page-content">{children}</div>
+
             <AnimatePresence mode="wait">
-                {isActive && (
-                    <div className="pixel-overlay active">
-                        <div className="pixel-background">
-                            {[...Array(20)].map((_, index) => (
-                                <div key={index} className="pixel-column">
-                                    {blocks}
-                                </div>
-                            ))}
-                        </div>
-                    </div>
+                {phase !== 'idle' && (
+                    <motion.div
+                        key="transition-overlay" // Keep same key throughout
+                        className="window-overlay"
+                        initial={{ x: '-100%' }}
+                        animate={phase === 'entering' ? { x: '0%' } : { x: '100%' }}
+                        exit={{ x: '100%' }} // Add explicit exit animation
+                        transition={{ duration: phase === 'entering' ? 0.4 : 0.5, ease: 'easeInOut' }}
+                        onAnimationComplete={() => {
+                            if (phase === 'entering') handleEnterComplete()
+                            else if (phase === 'exiting') handleExitComplete()
+                        }}
+                    />
                 )}
             </AnimatePresence>
         </div>

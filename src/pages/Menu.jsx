@@ -1,129 +1,17 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
+import {items} from './menu.js';
 
 // ============================================
 // EASY CONFIGURATION - EDIT YOUR MENU HERE
 // ============================================
 const MENU_DATA = {
-  items: [
-    {
-      id: 1,
-      name: "Salmon Nigiri",
-      category: "Nigiri",
-      type: "box",
-      description: "Fresh salmon over pressed sushi rice",
-      image: "https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=400&h=300&fit=crop",
-      price: 8.99,
-      calories: 180,
-      protein: 12,
-      carbs: 15,
-      fat: 8,
-      ingredients: ["Salmon", "Rice", "Wasabi", "Soy Sauce"]
-    },
-    {
-      id: 2,
-      name: "Tuna Nigiri",
-      category: "Nigiri",
-      type: "box",
-      description: "Premium tuna on seasoned rice",
-      image: "https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?w=400&h=300&fit=crop",
-      price: 9.99,
-      calories: 165,
-      protein: 14,
-      carbs: 14,
-      fat: 6,
-      ingredients: ["Tuna", "Rice", "Wasabi", "Soy Sauce"]
-    },
-    {
-      id: 3,
-      name: "California Roll",
-      category: "Rolls",
-      type: "roll",
-      description: "Classic roll with crab, avocado, and cucumber",
-      image: "https://images.unsplash.com/photo-1611143669185-af224c5e3252?w=400&h=300&fit=crop",
-      price: 12.99,
-      calories: 255,
-      protein: 8,
-      carbs: 38,
-      fat: 7,
-      ingredients: ["Crab", "Avocado", "Cucumber", "Rice", "Nori", "Sesame"]
-    },
-    {
-      id: 4,
-      name: "Spicy Tuna Roll",
-      category: "Rolls",
-      type: "roll",
-      description: "Tuna with spicy mayo and cucumber",
-      image: "https://images.unsplash.com/photo-1617196034183-421b4917c92d?w=400&h=300&fit=crop",
-      price: 13.99,
-      calories: 290,
-      protein: 15,
-      carbs: 35,
-      fat: 10,
-      ingredients: ["Tuna", "Spicy Mayo", "Cucumber", "Rice", "Nori", "Chili"]
-    },
-    {
-      id: 5,
-      name: "Salmon Sashimi",
-      category: "Sashimi",
-      type: "box",
-      description: "6 pieces of fresh salmon slices",
-      image: "https://images.unsplash.com/photo-1580822184713-fc5400e7fe10?w=400&h=300&fit=crop",
-      price: 16.99,
-      calories: 210,
-      protein: 22,
-      carbs: 0,
-      fat: 13,
-      ingredients: ["Salmon", "Wasabi", "Pickled Ginger", "Soy Sauce"]
-    },
-    {
-      id: 6,
-      name: "Dragon Roll",
-      category: "Rolls",
-      type: "roll",
-      description: "Eel and cucumber topped with avocado",
-      image: "https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=400&h=300&fit=crop",
-      price: 15.99,
-      calories: 320,
-      protein: 12,
-      carbs: 42,
-      fat: 12,
-      ingredients: ["Eel", "Cucumber", "Avocado", "Rice", "Nori", "Eel Sauce"]
-    },
-    {
-      id: 7,
-      name: "Mochi Ice Cream",
-      category: "Desserts",
-      type: "box",
-      description: "Japanese rice cake with ice cream filling",
-      image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400&h=300&fit=crop",
-      price: 6.99,
-      calories: 110,
-      protein: 2,
-      carbs: 18,
-      fat: 3,
-      ingredients: ["Mochi", "Ice Cream", "Sugar"]
-    },
-    {
-      id: 8,
-      name: "Rainbow Roll",
-      category: "Rolls",
-      type: "roll",
-      description: "California roll topped with assorted fish",
-      image: "https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=400&h=300&fit=crop",
-      price: 17.99,
-      calories: 350,
-      protein: 18,
-      carbs: 45,
-      fat: 11,
-      ingredients: ["Salmon", "Tuna", "Crab", "Avocado", "Cucumber", "Rice"]
-    }
-  ]
+  items
 };
 
 export const Menu = () => {
-  const [priceRange, setPriceRange] = useState([0, 50]);
+  const [priceRange, setPriceRange] = useState([0, 100]);
   const [calorieFilter, setCalorieFilter] = useState(null); // 'high' or 'low'
   const [typeFilter, setTypeFilter] = useState([]); // ['box', 'roll']
   const [categoryFilter, setCategoryFilter] = useState([]);
@@ -154,7 +42,7 @@ export const Menu = () => {
     };
   }, [selectedItem]);
 
-  const categories = ['Nigiri', 'Sashimi', 'Rolls', 'Desserts'];
+  const categories = ['Nigiri', 'Sashimi', 'Rolls'];
 
   const handlePriceChange = (e, index) => {
     const newRange = [...priceRange];
@@ -175,7 +63,7 @@ export const Menu = () => {
   };
 
   const clearFilters = () => {
-    setPriceRange([0, 50]);
+    setPriceRange([0,100]);
     setCalorieFilter(null);
     setTypeFilter([]);
     setCategoryFilter([]);
@@ -802,7 +690,7 @@ export const Menu = () => {
 
           {/* Price Range */}
           <div className="filter-section">
-            <h4>Price Range: ${priceRange[0]} - ${priceRange[1]}</h4>
+            <h4>Price Range: TND{priceRange[0]} - TND{priceRange[1]}</h4>
             <div className="price-inputs">
               <input 
                 type="number" 
@@ -935,7 +823,7 @@ export const Menu = () => {
                   </div>
 
                   <div className="card-footer">
-                    <div className="card-price">${item.price.toFixed(2)}</div>
+                    <div className="card-price">{item.price.toFixed(2)} TND</div>
                     <button
                       className="add-btn"
                       onClick={(e) => {
