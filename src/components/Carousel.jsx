@@ -13,43 +13,43 @@ const CAROUSEL_CONFIG = {
   images: [
     {
       id: "1",
-      url: "./src/assets/wess/wess1.jpeg",
+      url: "https://res.cloudinary.com/duupou64h/image/upload/v1762446162/wess1_j9jbsi.webp",
       caption: "Hello!",
       description: "ME"
     },
     {
       id: "2",
-      url: "./src/assets/wess/wess2.jpeg",
+      url: "https://res.cloudinary.com/duupou64h/image/upload/v1762446164/wess2_twblmw.webp",
       caption: "!مرحبًا",
       description: "Me"
     },
     {
       id: "3",
-      url: "./src/assets/wess/wess3.jpeg",
+      url: "https://res.cloudinary.com/duupou64h/image/upload/v1762446163/wess3_yj9lvs.webp",
       caption: "Salut!",
       description: "Me"
     },
     {
       id: "4",
-      url: "./src/assets/wess/wess4.jpeg",
+      url: "https://res.cloudinary.com/duupou64h/image/upload/v1762446157/wess4_gytxc4.webp",
       caption: "Hola!",
       description: "Me"
     },
     {
       id: "5",
-      url: "./src/assets/wess/wess5.jpeg",
+      url: "https://res.cloudinary.com/duupou64h/image/upload/v1762446342/wess5_afmqvq.webp",
       caption: "你好!(Nǐ hǎo)",
       description: "Fifth amazing photo"
     },
     {
       id: "6",
-      url: "./src/assets/wess/wess6.jpeg",
+      url: "https://res.cloudinary.com/duupou64h/image/upload/v1762446158/wess6_yykb2o.webp",
       caption: "Merhaba!",
       description: "ME"
     },
     {
     id: "7",
-    url: "./src/assets/wess/wess7.jpg",
+    url: "https://res.cloudinary.com/duupou64h/image/upload/v1762447003/wissem_dshtsc.webp",
     caption: "Hallo!",
     description: "ME"
     }
@@ -551,6 +551,7 @@ export const PhotoCarousel = ({
                     <img
                       src={image.url}
                       alt={image.caption}
+                      loading='lazy'
                     />
 
                     {infoPosition === 'overlay' && (

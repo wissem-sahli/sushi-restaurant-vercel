@@ -163,6 +163,7 @@ const Reviews = () => {
               src={testimonial.image} 
               alt={testimonial.name}
               className="testimonial-image"
+              loading='lazy'
             />
           </div>
           <div className="testimonial-info">
@@ -176,6 +177,7 @@ const Reviews = () => {
                 src="https://framerusercontent.com/images/InL2lTTFiMLfaRpROnHZUbLtMKE.svg" 
                 alt="5 stars rating" 
                 className="rating-stars"
+                loading='lazy'
               />
             </div>
           </div>

@@ -17,31 +17,31 @@ export default function Gallery() {
   // Using placeholder images from Picsum
   const pictures = [
     { 
-      src: "./src/assets/sushi2.jpg", 
+      src: "https://res.cloudinary.com/duupou64h/image/upload/v1762446141/sushi2_oskfjd.webp", 
       scale: scale4 
     },
     { 
-      src: "./src/assets/sushi3.jpg", 
+      src: "https://res.cloudinary.com/duupou64h/image/upload/v1762446141/sushi3_ruxeao.webp", 
       scale: scale5 
     },
     { 
-      src: "./src/assets/sushi.jpg", 
+      src: "https://res.cloudinary.com/duupou64h/image/upload/v1762446140/sushi_kh8kez.webp", 
       scale: scale6 
     },
     { 
-      src: "./src/assets/sushi4.jpg", 
+      src: "https://res.cloudinary.com/duupou64h/image/upload/v1762446141/sushi4_lzigfn.webp", 
       scale: scale5 
     },
     { 
-      src: "./src/assets/sushi5.jpg", 
+      src: "https://res.cloudinary.com/duupou64h/image/upload/v1762446142/sushi5_mmzj9c.webp", 
       scale: scale6 
     },
     { 
-      src: "./src/assets/sushi6.jpg", 
+      src: "https://res.cloudinary.com/duupou64h/image/upload/v1762446142/sushi6_c5xgd0.webp", 
       scale: scale8 
     },
     { 
-      src: "./src/assets/sushi7.jpg", 
+      src: "https://res.cloudinary.com/duupou64h/image/upload/v1762446142/sushi7_zecmbb.webp", 
       scale: scale9 
     },
   ];
@@ -55,6 +55,7 @@ export default function Gallery() {
               <img
                 src={src}
                 alt={`Gallery image ${index + 1}`}
+                loading="lazy"
               />
             </div>
           </motion.div>

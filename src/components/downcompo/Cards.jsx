@@ -9,28 +9,28 @@ const projects = [
     id: 1,
     title: "Taste",
     description: "Unforgettable taste crafted with passion and tradition",
-    src: "./src/assets/taste.png",
+    src: "https://res.cloudinary.com/duupou64h/image/upload/v1762446142/taste_jlzgku.webp",
     color: "#e5e5e5"
   },
   {
     id: 2,
     title: "Price",
     description: "Premium sushi without the premium price.",
-    src: "./src/assets/price.jpg",
+    src: "https://res.cloudinary.com/duupou64h/image/upload/v1762446140/price_wjzlwj.webp",
     color: "#d0d0d0"
   },
   {
     id: 3,
     title: "Ingredients",
     description: "Made only with the freshest, hand-picked ingredients.",
-    src: "./src/assets/ingredients.jpg",
+    src: "https://res.cloudinary.com/duupou64h/image/upload/v1762446140/ingredients_dkeynm.webp",
     color: "#c5c5c5"
   },
   {
     id: 4,
     title: "Flexibility of Choice",
     description: "Your sushi, your way - endless choices for every taste.",
-    src: "./src/assets/flexibility.jpg",
+    src: "https://res.cloudinary.com/duupou64h/image/upload/v1762446140/flexibility_h0mpej.webp",
     color: "#b9b9b9"
   }
 ];
