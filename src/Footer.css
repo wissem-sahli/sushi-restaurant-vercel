@@ -79,3 +79,44 @@
   text-decoration: underline;
   color: black;
 }
+
+/* Social Media Section */
+.footer-social {
+  display: flex;
+  gap: 12px;
+  position: relative;
+  top: 60px;
+}
+
+.footer-social a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255,255,255,0.95);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+  position: relative;
+  top: -4px;
+}
+
+.footer-social a:hover {
+  color: black;
+}
+
+.footer-social ion-icon {
+  font-size: 1.5rem;
+}
+
+@media (max-width:480px) {
+  .footer-social{
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 45px;
+  }
+  .footer-nav-container{
+    position: relative;
+    top: 20px;
+  }
+}
+

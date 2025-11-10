@@ -176,7 +176,7 @@ export const Menu = () => {
         }
 
         .filter-section {
-          margin-bottom: 32px;
+          margin-bottom: 24px;
         }
 
         .filter-section h4 {
@@ -191,17 +191,25 @@ export const Menu = () => {
         }
 
         .price-inputs {
-          display: flex;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
           gap: 12px;
           margin-top: 12px;
         }
 
         .price-input {
-          flex: 1;
-          padding: 8px;
+          width: 100%;
+          padding: 10px;
           border: 1px solid #ddd;
-          border-radius: 6px;
+          border-radius: 8px;
           font-size: 14px;
+          -moz-appearance: textfield;
+        }
+
+        .price-input::-webkit-outer-spin-button,
+        .price-input::-webkit-inner-spin-button {
+          -webkit-appearance: none;
+          margin: 0;
         }
 
         .range-slider {
@@ -211,6 +219,21 @@ export const Menu = () => {
           border-radius: 3px;
           position: relative;
           margin: 16px 0;
+        }
+
+        @media (max-width: 768px) {
+          .filter-section {
+            margin-bottom: 20px;
+          }
+
+          .price-inputs {
+            grid-template-columns: 1fr 1fr;
+          }
+
+          .price-input {
+            padding: 8px;
+            font-size: 13px;
+          }
         }
 
         .filter-buttons {
@@ -462,31 +485,35 @@ export const Menu = () => {
           transform: scale(1.1);
         }
 
-        /* RIGHT PANEL */
-        .right-panel {
-          width: 400px;
-          background: white;
-          box-shadow: -2px 0 10px rgba(0, 0, 0, 0.05);
-          position: fixed;
-          right: 0;
-          top: 70px;
-          height: 90vh;
-          overflow-y: auto;
-          padding: 24px;
-          transform: ${selectedItem ? 'translateX(0)' : 'translateX(100%)'};
-          transition: transform 0.3s;
-          z-index: 100;
-        }
-
-        .panel-overlay {
+        /* MENU MODAL */
+        .menu-modal-overlay {
           position: fixed;
           inset: 0;
-          background: rgba(0,0,0,0.28);
-          z-index: 99;
+          background: rgba(0, 0, 0, 0.5);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 1000;
+          top: 50px;
+        }
+
+        .menu-modal {
+          position: relative;
+          width: 90%;
+          max-width: 600px;
+          max-height: 90vh;
+          background: white;
+          border-radius: 16px;
+          padding: 24px;
+          overflow-y: auto;
+          box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
         }
 
         .special-section {
           margin: 20px 0 12px 0;
+        }
+        .special-section h4{
+          margin-bottom :10px;
         }
 
         .special-note {
@@ -631,10 +658,36 @@ export const Menu = () => {
           font-weight: 600;
           cursor: pointer;
           transition: background 0.2s;
+          margin-bottom: 12px;
         }
 
         .cart-btn:hover {
           background: #c0392b;
+        }
+
+        .modal-actions {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+          margin-top: 24px;
+        }
+
+        .cancel-btn {
+          width: 100%;
+          padding: 16px;
+          background: transparent;
+          color: #666;
+          border: 1px solid #ddd;
+          border-radius: 8px;
+          font-size: 16px;
+          font-weight: 600;
+          cursor: pointer;
+          transition: all 0.2s;
+        }
+
+        .cancel-btn:hover {
+          background: #f5f5f5;
+          border-color: #999;
         }
 
         @media (max-width: 1200px) {
@@ -642,12 +695,14 @@ export const Menu = () => {
             width: 250px;
           }
 
-          .right-panel {
-            width: 350px;
+          .menu-modal {
+            width: 95%;
+            max-width: 500px;
+            padding: 20px;
           }
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 1000px) {
           .menu-container {
             flex-direction: column;
           }
@@ -656,24 +711,91 @@ export const Menu = () => {
             width: 100%;
             height: auto;
             position: relative;
+            top: 0;
+            margin-top: 60px;
+            padding: 20px;
           }
 
           .main-content-menu {
             max-width: 100%;
-          }
-
-          .right-panel {
-            width: 100%;
+            padding: 20px;
           }
 
           .menu-grid {
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+          }
+
+          .top-bar {
+            flex-direction: column;
+            gap: 12px;
+          }
+
+          .search-box {
+            width: 100%;
+          }
+
+          .sort-select {
+            width: 100%;
           }
         }
-        
-        @media (max-width: 1000px) {
+
+        @media (max-width: 768px) {
+          .sidebar {
+            padding: 16px;
+          }
+
           .main-content-menu {
-              max-width: calc(100% - 600px);
+            padding: 16px;
+          }
+
+          .menu-grid {
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 16px;
+          }
+
+          .filter-buttons {
+            gap: 6px;
+          }
+
+          .filter-btn {
+            padding: 8px 12px;
+            font-size: 12px;
+          }
+
+          .card-title {
+            font-size: 16px;
+          }
+
+          .card-description {
+            font-size: 12px;
+          }
+
+          .card-price {
+            font-size: 20px;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .sidebar {
+            padding: 12px;
+          }
+
+          .main-content-menu {
+            padding: 12px;
+          }
+
+          .menu-grid {
+            grid-template-columns: 1fr;
+            gap: 12px;
+          }
+
+          .menu-card {
+            max-width: 100%;
+          }
+
+          .card-image {
+            height: 180px;
           }
         }
 
@@ -840,94 +962,114 @@ export const Menu = () => {
           </div>
         </div>
 
-        {/* RIGHT PANEL */}
+        {/* Menu Modal */}
         {selectedItem && (
-          <>
-            {/* overlay behind the panel; clicking it closes the panel */}
+          <div
+            className="menu-modal-overlay"
+            onMouseDown={(e) => {
+              if (e.target === e.currentTarget) setSelectedItem(null);
+            }}
+          >
             <div
-              className="panel-overlay"
-              onMouseDown={(e) => {
-                if (e.target === e.currentTarget) setSelectedItem(null);
-              }}
-            />
-
-            <div
-              className="right-panel"
+              className="menu-modal"
               onWheel={(e) => {
-                // Prevent Lenis from stealing the wheel; animate the panel scroll smoothly
                 e.stopPropagation();
                 e.preventDefault();
                 smoothScrollBy(e.currentTarget, e.deltaY);
               }}
             >
-            <div className="panel-header">
-              <h3>Details</h3>
-              <button className="close-btn" onClick={() => setSelectedItem(null)}>x</button>
+              <div className="panel-header">
+                <h3>Item Details</h3>
+                <button className="close-btn" onClick={() => setSelectedItem(null)}>×</button>
+              </div>
+
+              <img src={selectedItem.image} alt={selectedItem.name} className="panel-image" />
+              
+              <h2 className="panel-title">{selectedItem.name}</h2>
+              <p className="panel-description">{selectedItem.description}</p>
+
+              <div className="nutrition-grid">
+                <div className="nutrition-item">
+                  <div className="nutrition-value">{selectedItem.calories}</div>
+                  <div className="nutrition-label">Calories</div>
+                </div>
+                <div className="nutrition-item">
+                  <div className="nutrition-value">{selectedItem.protein}g</div>
+                  <div className="nutrition-label">Protein</div>
+                </div>
+                <div className="nutrition-item">
+                  <div className="nutrition-value">{selectedItem.carbs}g</div>
+                  <div className="nutrition-label">Total Carbs</div>
+                </div>
+                <div className="nutrition-item">
+                  <div className="nutrition-value">{selectedItem.fat}g</div>
+                  <div className="nutrition-label">Total Fat</div>
+                </div>
+              </div>
+
+              <div className="ingredients-section">
+                <h4>Choose Ingredients</h4>
+                <div className="ingredients-grid">
+                  {selectedItem.ingredients.map(ingredient => (
+                    <div 
+                      key={ingredient}
+                      className={`ingredient-item ${customIngredients[ingredient] ? 'removed' : ''}`}
+                      onClick={() => toggleIngredient(ingredient)}
+                    >
+                      {ingredient}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="special-section">
+                <h4>Special instructions</h4>
+                <textarea
+                  className="special-note"
+                  placeholder="Any allergies or requests for the chef..."
+                  value={specialNote}
+                  onChange={(e) => setSpecialNote(e.target.value)}
+                  rows={4}
+                />
+              </div>
+
+              <div className="panel-price">TND{selectedItem.price.toFixed(2)}</div>
+              
+              <div className="modal-actions">
+                <button
+                  className="cart-btn"
+                  onClick={() => {
+                    const removed = Object.keys(customIngredients).filter(k => customIngredients[k]);
+                    addItem({
+                      id: selectedItem.id,
+                      name: selectedItem.name,
+                      price: selectedItem.price,
+                      image: selectedItem.image,
+                      calories: selectedItem.calories,
+                      customizations: removed,
+                      note: specialNote || ''
+                    });
+                    setSelectedItem(null);
+                    setCustomIngredients({});
+                    setSpecialNote('');
+                  }}
+                >
+                  Add to Cart
+                </button>
+
+                <button 
+                  className="cancel-btn"
+                  onClick={() => {
+                    setSelectedItem(null);
+                    setCustomIngredients({});
+                    setSpecialNote('');
+                  }}
+                >
+                  Cancel
+                </button>
+              </div>
             </div>
-
-            <img src={selectedItem.image} alt={selectedItem.name} className="panel-image" />
-            
-            <h2 className="panel-title">{selectedItem.name}</h2>
-            <p className="panel-description">{selectedItem.description}</p>
-
-            <div className="nutrition-grid">
-              <div className="nutrition-item">
-                <div className="nutrition-value">{selectedItem.calories}</div>
-                <div className="nutrition-label">Calories</div>
-              </div>
-              <div className="nutrition-item">
-                <div className="nutrition-value">{selectedItem.protein}g</div>
-                <div className="nutrition-label">Protein</div>
-              </div>
-              <div className="nutrition-item">
-                <div className="nutrition-value">{selectedItem.carbs}g</div>
-                <div className="nutrition-label">Total Carbs</div>
-              </div>
-              <div className="nutrition-item">
-                <div className="nutrition-value">{selectedItem.fat}g</div>
-                <div className="nutrition-label">Total Fat</div>
-              </div>
-            </div>
-
-            <div className="ingredients-section">
-              <h4>Choose Ingredients</h4>
-              <div className="ingredients-grid">
-                {selectedItem.ingredients.map(ingredient => (
-                  <div 
-                    key={ingredient}
-                    className={`ingredient-item ${customIngredients[ingredient] ? 'removed' : ''}`}
-                    onClick={() => toggleIngredient(ingredient)}
-                  >
-                    {ingredient}
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="special-section">
-              <h4>Special instructions</h4>
-              <textarea
-                className="special-note"
-                placeholder="Any allergies or requests for the chef..."
-                value={specialNote}
-                onChange={(e) => setSpecialNote(e.target.value)}
-                rows={4}
-              />
-            </div>
-
-            <div className="panel-price">${selectedItem.price.toFixed(2)}</div>
-            <button
-              className="cart-btn"
-              onClick={() => {
-                const removed = Object.keys(customIngredients).filter(k => customIngredients[k]);
-                addItem({ id: selectedItem.id, name: selectedItem.name, price: selectedItem.price, image: selectedItem.image, calories: selectedItem.calories, customizations: removed, note: specialNote || '' });
-                setSelectedItem(null);
-                setCustomIngredients({});
-                setSpecialNote('');
-              }}
-            >Add to Cart</button>
           </div>
-          </>
         )}
       </div>
     </>

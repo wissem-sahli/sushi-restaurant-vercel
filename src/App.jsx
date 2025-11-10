@@ -6,7 +6,7 @@ import './App.css';
 
 import Navigation from './components/Nav';
 import Home from './pages/Home';
-import Menu from './pages/Menu';
+import Menu from './pages/Menu.jsx';
 import About from './pages/About';
 import Contact from './components/Contact';
 import Cart from './pages/Cart';

@@ -10,8 +10,8 @@ const Reviews = () => {
       name: 'Maram Dridi',
       image: 'https://framerusercontent.com/images/fQcC7jD8yUQNS079oPk3Tg0tLJg.jpeg',
       text: 'Merci barsha ❤️',
-      width: 300,
-      height: 200,
+      width: '100%',
+      height: 'auto',
       variant: 'mecfmf'
     },
     {
@@ -109,7 +109,7 @@ const Reviews = () => {
         x: {
           repeat: Infinity,
           repeatType: "loop",
-          duration: 20,
+          duration: window.innerWidth <= 768 ? 30 : 20, // Slower on mobile
           ease: "linear",
         },
       },
@@ -123,7 +123,7 @@ const Reviews = () => {
         x: {
           repeat: Infinity,
           repeatType: "loop",
-          duration: 25,
+          duration: window.innerWidth <= 768 ? 35 : 25, // Slower on mobile
           ease: "linear",
         },
       },
@@ -187,9 +187,8 @@ const Reviews = () => {
           {/* Subtitle */}
           <div 
             className="section-subtitle-wrapper" 
-            style={{ transform: 'translateX(-50%)' }}
           >
-            <p className="section-subtitle" style={{ '--framer-font-family': '"Satoshi", "Satoshi Placeholder", sans-serif', '--framer-font-size': '18px', '--framer-font-weight': '500', '--framer-letter-spacing': '-0.02em', '--framer-line-height': '1.5em', '--framer-text-alignment': 'center', '--framer-text-color': 'rgba(255, 255, 255, 0.7)' }}>
+            <p className="section-subtitle">
               Découvrez les retours 100% authentiques de nos apprenants 
             </p>
           </div>
@@ -224,8 +223,8 @@ const Reviews = () => {
                 animate="animate"
               >
                 {[...testimonialsRow1, ...testimonialsRow1].map((testimonial, index) => (
-                  <li key={`row1-${index}`} className="testimonial-item" style={{ width: testimonial.width, height: testimonial.height }}>
-                    <div className="testimonial-wrapper" style={{ width: testimonial.width, height: testimonial.height, flexShrink: 0 }}>
+                  <li key={`row1-${index}`} className="testimonial-item">
+                    <div className="testimonial-wrapper">
                       <TestimonialCard testimonial={testimonial} index={index} />
                     </div>
                   </li>
@@ -244,8 +243,8 @@ const Reviews = () => {
                 animate="animate"
               >
                 {[...testimonialsRow2, ...testimonialsRow2].map((testimonial, index) => (
-                  <li key={`row2-${index}`} className="testimonial-item" style={{ height: 202 }}>
-                    <div className="testimonial-wrapper" style={{ height: 202, flexShrink: 0 }}>
+                  <li key={`row2-${index}`} className="testimonial-item">
+                    <div className="testimonial-wrapper">
                       <TestimonialCard testimonial={testimonial} index={index} />
                     </div>
                   </li>

@@ -105,7 +105,7 @@ export const Cart = () => {
           <div className="cart-main">
             {cartItems.length === 0 ? (
               <div className="empty-cart empty-centered">
-                <div className="empty-cart-icon">🍱</div>
+                <img src="https://res.cloudinary.com/duupou64h/image/upload/v1762452745/Gemini_menu_vzgbgw.webp" alt="" className='empty-cart-icon'/>
                 <h2>Your cart is empty</h2>
                 <p>Add some delicious sushi to get started!</p>
                 <button className="shop-btn" onClick={handleContinue}>Continue Shopping</button>
@@ -165,8 +165,8 @@ export const Cart = () => {
                         </div>
 
                         <div className="item-price">
-                          ${(item.price * item.quantity).toFixed(2)}
-                          <span className="item-unit-price">${item.price.toFixed(2)} each</span>
+                          TND{(item.price * item.quantity).toFixed(2)}
+                          <span className="item-unit-price">TND{item.price.toFixed(2)} each</span>
                         </div>
                       </div>
                   </div>
@@ -211,24 +211,24 @@ export const Cart = () => {
 
                 <div className="summary-row">
                   <span>Subtotal</span>
-                  <span className="summary-value">${subtotal.toFixed(2)}</span>
+                  <span className="summary-value">TND{subtotal.toFixed(2)}</span>
                 </div>
 
                 {appliedPromo && (
                   <div className="summary-row discount">
                     <span>Discount ({(appliedPromo.discount * 100).toFixed(0)}%)</span>
-                    <span className="summary-value">-${discount.toFixed(2)}</span>
+                    <span className="summary-value">-TND{discount.toFixed(2)}</span>
                   </div>
                 )}
 
                 <div className="summary-row">
                   <span>Tax (8%)</span>
-                  <span className="summary-value">${tax.toFixed(2)}</span>
+                  <span className="summary-value">TND{tax.toFixed(2)}</span>
                 </div>
 
                 <div className="summary-row total">
                   <span>Total</span>
-                  <span>${total.toFixed(2)}</span>
+                  <span>TND{total.toFixed(2)}</span>
                 </div>
 
                 <button className="checkout-btn" onClick={openCheckout}>
@@ -245,7 +245,7 @@ export const Cart = () => {
 
               <div className="summary-card" style={{background: '#f8f8f8', padding: '16px'}}>
                 <p style={{margin: 0, fontSize: '13px', color: '#666', textAlign: 'center'}}>
-                  🚚 Free delivery on orders over $50<br/>
+                  🚚 Free delivery on orders over TND50<br/>
                   📦 Usually delivered in 30-45 minutes
                 </p>
               </div>
@@ -294,7 +294,7 @@ export const Cart = () => {
                       )}
                     </div>
                     <div className="checkout-item-price">
-                      ${(item.price * item.quantity).toFixed(2)}
+                      TND{(item.price * item.quantity).toFixed(2)}
                     </div>
                   </div>
                 ))}
@@ -303,21 +303,21 @@ export const Cart = () => {
               <div className="checkout-summary">
                 <div className="checkout-summary-row">
                   <span className="checkout-summary-label">Subtotal</span>
-                  <span className="checkout-summary-value">${subtotal.toFixed(2)}</span>
+                  <span className="checkout-summary-value">TND{subtotal.toFixed(2)}</span>
                 </div>
                 {appliedPromo && (
                   <div className="checkout-summary-row">
                     <span className="checkout-summary-label">Discount ({(appliedPromo.discount * 100).toFixed(0)}%)</span>
-                    <span className="checkout-summary-value" style={{color: '#27ae60'}}>-${discount.toFixed(2)}</span>
+                    <span className="checkout-summary-value" style={{color: '#27ae60'}}>-TND{discount.toFixed(2)}</span>
                   </div>
                 )}
                 <div className="checkout-summary-row">
                   <span className="checkout-summary-label">Tax (8%)</span>
-                  <span className="checkout-summary-value">${tax.toFixed(2)}</span>
+                  <span className="checkout-summary-value">TND{tax.toFixed(2)}</span>
                 </div>
                 <div className="checkout-summary-row">
                   <span>Total</span>
-                  <span>${total.toFixed(2)}</span>
+                  <span>TND{total.toFixed(2)}</span>
                 </div>
               </div>
 

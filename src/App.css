@@ -12,9 +12,11 @@ html{
   overflow-x: hidden;
 }
 
-.page-content {
-  position: relative;
-  top: 55px;
+@media (min-width :500px) {
+  .page-content {
+    position: relative;
+    top: 55px;
+  }
 }
 
 

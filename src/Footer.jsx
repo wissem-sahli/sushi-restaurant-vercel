@@ -19,6 +19,23 @@ function Content() {
   return (
     <div className="content-wrapper">
       <Section1 />
+
+      <div className='footer-social'>
+        <h3 className="footer-nav-heading">Follow Us : </h3>
+        <a href='https://www.instagram.com/_wissem_sahli_/' target='_blank' rel="noopener noreferrer">
+          <ion-icon name="logo-instagram"></ion-icon>
+          <span>Instagram</span>
+        </a>
+        <a href='https://www.facebook.com/wiss.sahli' target='_blank' rel="noopener noreferrer">
+          <ion-icon name="logo-facebook"></ion-icon>
+          <span>Facebook</span>
+        </a>
+        <a href='https://www.twitter.com' target='_blank' rel="noopener noreferrer">
+          <ion-icon name="logo-tiktok"></ion-icon>
+          <span>TikTok</span>
+        </a>
+      </div>
+      
       <Section2 />
     </div>
   );
@@ -80,13 +97,6 @@ const Links = () => {
         <p onClick={() => handleNav('/menu?search=California')}>Califronia Roll</p>
         <p onClick={() => handleNav('/menu?search=Maki')}>Maki</p>
         <p onClick={() => handleNav('/menu?search=Temaki')}>Temaki</p>
-      </div>
-
-      <div className='footer-nav-column'>
-        <h3 className="footer-nav-heading">Follow Us</h3>
-        <a href='https://www.instagram.com/_wissem_sahli_/' target='_blank'><ion-icon name="logo-instagram"></ion-icon>   Instagram</a>
-        <a href='https://www.facebook.com/wiss.sahli' target='_blank'><ion-icon name="logo-facebook"></ion-icon>    Facebook</a>
-        <a href='https://www.twitter.com' target='_blank'><ion-icon name="logo-tiktok"></ion-icon>    TikTok</a>
       </div>
     </div>
   );

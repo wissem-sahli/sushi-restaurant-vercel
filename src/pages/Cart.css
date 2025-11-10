@@ -495,7 +495,8 @@
       
 
 .empty-cart-icon {
-    font-size: 64px;
+    width: 100px;
+    height: 100px;
     margin-bottom: 16px;
 }
 

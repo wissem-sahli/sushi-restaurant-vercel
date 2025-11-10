@@ -6,7 +6,7 @@ const Text3D = ({
   secondary, 
   primaryColor = 'white', 
   secondaryColor = 'black', 
-  fontSize = '8vw',
+  fontSize = "clamp(7rem, 8vh, 3rem)",
   fontWeight = 700 
 }) => {
   return (
@@ -140,6 +140,13 @@ const ThreeDTextPage = () => {
         
         .text-container:hover .secondary {
           opacity: 1 !important;
+        
+        @media (max-width:800px){
+          .whyus p{
+            font-size:10vh !important;
+          }
+        }
+
         }
       `}</style>
     </motion.div>
