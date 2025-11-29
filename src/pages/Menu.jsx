@@ -275,8 +275,7 @@ export const Menu = () => {
         .main-content-menu {
           flex: 1;
           padding: 24px;
-          max-width: ${selectedItem ? 'calc(100% - 700px)' : '100%'};
-          transition: max-width 0.3s;
+          width: 100%;
         }
 
         .top-bar {
